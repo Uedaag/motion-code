@@ -347,8 +347,8 @@ if(/uedaagency\.com\.br$/.test(location.hostname)){fbq('init', '1432467972410871
   <div class="col">
    <video poster="assets/v/amanha.jpg" src="assets/v/amanha-loop.mp4" muted loop playsinline preload="none"></video>
    <video poster="assets/v/historia.jpg" src="assets/v/historia-loop.mp4" muted loop playsinline preload="none"></video>
-   <video poster="assets/v/brasa.jpg" src="assets/v/brasa-loop.mp4" muted loop playsinline preload="none"></video>
-   <video poster="assets/v/reinos.jpg" src="assets/v/reinos-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/lanterna.jpg" src="assets/v/lanterna-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/portfolio.jpg" src="assets/v/portfolio-loop.mp4" muted loop playsinline preload="none"></video>
   </div>
  </div>
 </div></section>
@@ -379,11 +379,13 @@ if(/uedaagency\.com\.br$/.test(location.hostname)){fbq('init', '1432467972410871
    <div class="setas"><button type="button" data-d="-1" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
   <div class="abas" id="mcAbas" role="group" aria-label="Escolha um tipo de negócio">
-   <button type="button" data-n="loja">Loja</button><button type="button" data-n="academia">Academia</button><button type="button" data-n="aula">Aula e conteúdo</button><button type="button" data-n="agencia">Agência</button><button type="button" data-n="clinica">Clínica</button><button type="button" data-n="evento">Evento</button><button type="button" data-n="ilustracao">Ilustração</button>
+   <button type="button" data-n="marca">Marca</button><button type="button" data-n="loja">Loja</button><button type="button" data-n="academia">Academia</button><button type="button" data-n="aula">Aula e conteúdo</button><button type="button" data-n="agencia">Agência</button><button type="button" data-n="clinica">Clínica</button><button type="button" data-n="evento">Evento</button><button type="button" data-n="ilustracao">Ilustração</button>
   </div>
  </div>
  <!-- Para adicionar um vídeo: copie um <article class="cartao">, troque os arquivos, o título e o texto. Nicho novo pede um botão igual em #mcAbas. -->
  <div class="trilho" id="mcTrilho">
+ <article class="cartao" data-nicho="marca"><button type="button" data-full="assets/v/lanterna.mp4" aria-label="Assistir à vinheta da lanterna"><video poster="assets/v/lanterna.jpg" src="assets/v/lanterna-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Vinheta de marca</h3><p>Uma lanterna revela cada serviço no escuro e acende a logo no final.</p></article>
+ <article class="cartao" data-nicho="marca"><button type="button" data-full="assets/v/portfolio.mp4" aria-label="Assistir ao portfólio animado"><video poster="assets/v/portfolio.jpg" src="assets/v/portfolio-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Portfólio animado</h3><p>Quem você é, o que faz e os seus trabalhos, em 35 segundos.</p></article>
   <article class="cartao" data-nicho="loja"><button type="button" data-full="assets/v/passo-leve.mp4" aria-label="Assistir ao lançamento do tênis Passo Leve"><video poster="assets/v/passo-leve.jpg" src="assets/v/passo-leve-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Lançamento de tênis</h3><p>O tênis cai na tela, se desmonta em camadas e volta inteiro com o preço.</p></article>
   <article class="cartao" data-nicho="loja"><button type="button" data-full="assets/v/aurora.mp4" aria-label="Assistir à Semana do Cliente"><video poster="assets/v/aurora.jpg" src="assets/v/aurora-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Semana do Cliente</h3><p>O perfume explode em ingredientes e o preço cai no próprio rótulo.</p></article>
   <article class="cartao" data-nicho="academia"><button type="button" data-full="assets/v/forca-total.mp4" aria-label="Assistir à chamada da academia"><video poster="assets/v/forca-total.jpg" src="assets/v/forca-total-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Primeira aula grátis</h3><p>A palavra acende atrás da atleta e a tela treme no convite.</p></article>
@@ -614,7 +616,7 @@ if(!reduce&&!economia){var vo=new IntersectionObserver(function(es){es.forEach(f
     tr.scrollTo({left:esq(it),behavior:reduce?'auto':'smooth'});var l=b.parentNode;l.scrollTo({left:b.offsetLeft-l.offsetLeft-20,behavior:'smooth'})})});
   todos('.setas button').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:b.dataset.d*(its[1].offsetLeft-its[0].offsetLeft),behavior:reduce?'auto':'smooth'})})});
   tr.addEventListener('scroll',function(){if(rq||Date.now()-trava<900)return;rq=requestAnimationFrame(function(){rq=0;var m=its[0],d=1e9;its.forEach(function(it){var x=Math.abs(esq(it)-tr.scrollLeft);if(x<d){d=x;m=it}});marca(m.dataset.nicho)})},{passive:true});
-  marca('loja')})();
+  marca('marca')})();
 
 /* vídeo inteiro em tela cheia, com som */
 (function(){var bx=$('mcPf'),v=bx.querySelector('video'),x=bx.querySelector('.x'),volta=null;

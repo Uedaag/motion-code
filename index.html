@@ -3,381 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Motion Code · Workshop ao vivo 26/11</title>
+<title>Motion Code · Seu primeiro vídeo motion com o Claude</title>
 <link rel="icon" href="assets/favicon.png">
-<meta name="description" content="Crie vídeos motion para os seus anúncios descrevendo a cena em português. O Claude escreve cada quadro com a sua marca. Workshop ao vivo com a Magda, 26/11.">
-<meta property="og:title" content="Motion Code · Workshop ao vivo 26/11">
-<meta property="og:description" content="A IA que gera vídeo erra seu texto. A IA que escreve o vídeo acerta cada letra.">
+<meta name="description" content="Você conta a cena em português e o Claude monta o vídeo com a sua marca. Curso em 16 aulas curtas, guia e a skill de bônus por R$ 37.">
+<meta name="theme-color" content="#0F0D13">
+<link rel="canonical" href="https://workshopcode.uedaagency.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://workshopcode.uedaagency.com.br/">
+<meta property="og:title" content="Crie vídeos assim só escrevendo">
+<meta property="og:description" content="Você conta a cena em português e o Claude monta o vídeo com a sua marca. Curso, guia e skill de bônus por R$ 37.">
+<meta property="og:image" content="https://workshopcode.uedaagency.com.br/assets/v/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
 <style>
-#mc{--bg:#0F0D13;--bg2:#17141D;--card:#1C1823;--ink:#F3EEE4;--ink2:#CBC3D6;--mut:#8E879A;--line:#2A2632;--acc:#FD6725;--acc2:#7B61FF;--ok:#2BC48A}
+#mc{--bg:#0F0D13;--bg2:#15121A;--card:#1C1823;--ink:#F3EEE4;--ink2:#CBC3D6;--mut:#9A93A6;--line:#2A2632;--acc:#FD6725;--ok:#2BC48A}
 #mc,#mc *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#0F0D13}
-#mc{background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
+#mc{background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 #mc a{color:inherit}
-#mc .mono{font-family:"JetBrains Mono",monospace}
+#mc :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
 #mc .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-/* ambiente */
-#mc .amb{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60vmax 40vmax at 85% -10%,rgba(253,103,37,.13),transparent 60%),radial-gradient(50vmax 40vmax at -10% 110%,rgba(123,97,255,.12),transparent 60%)}
-#mc .grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#mc main{position:relative;z-index:2}
-/* barra topo */
-#mc .top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(var(--bg),rgba(15,13,19,0))}
-#mc .logo{font:500 26px/1 "Handjet",sans-serif;letter-spacing:.01em}
-#mc .logo b{color:var(--acc)}
-#mc .prog{position:fixed;top:0;left:0;height:2px;background:var(--acc);z-index:21;width:0}
-#mc .btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#140A05;font:700 16px "Instrument Sans",sans-serif;padding:15px 24px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-#mc .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(253,103,37,.6)}
-#mc .btn.sm{padding:10px 16px;font-size:14px}
-#mc .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-/* palco do scroll */
-#mc .stage{height:570vh;position:relative}
-#mc .pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
-#mc .cap{position:absolute;left:max(20px,calc(50% - 540px));top:50%;transform:translateY(-50%);width:min(380px,40vw);z-index:3}
-#mc .cap .k{font:500 12px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-#mc .cap h2{font:500 clamp(42px,5.6vw,72px)/.95 "Handjet",sans-serif;margin:12px 0;letter-spacing:0}
-#mc .cap p{color:var(--ink2);margin:0}
-#mc .capset{position:relative;min-height:240px}
-#mc .capset>div{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
-#mc .capset>div.on{opacity:1;transform:none}
-#mc .capset>div.hook h2{text-transform:uppercase;font-size:clamp(40px,4.6vw,66px);line-height:.92}
-#mc .capset>div.hook h2 em{font-style:normal;color:var(--acc)}
-#mc .capset>div.hook p{font-size:17px}
-#mc .capset>div.hook.on h2{animation:mchook .7s cubic-bezier(.2,.8,.2,1)}
-@keyframes mchook{from{opacity:0;transform:translateY(24px) skewY(3deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-#mc .rig{position:absolute;right:max(20px,calc(50% - 540px));top:50%;transform:translateY(-50%);width:min(520px,52vw);height:min(560px,78vh)}
-#mc .prompt{position:absolute;left:0;right:0;top:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font:14px/1.55 "JetBrains Mono",monospace;color:var(--ink2);box-shadow:0 30px 60px -30px #000}
-#mc .prompt .who{font-size:11px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px}
-#mc .caret{display:inline-block;width:8px;height:16px;background:var(--acc);vertical-align:-3px;animation:mcb 1s steps(1) infinite}
-@keyframes mcb{50%{opacity:0}}
-#mc .code{position:absolute;left:0;top:0;width:58%;bottom:0;background:#0B0A0E;border:1px solid var(--line);border-radius:16px;padding:16px;font:12.5px/1.75 "JetBrains Mono",monospace;color:#9F98AB;overflow:hidden}
-#mc .code i{font-style:normal;color:var(--acc2)} #mc .code u{text-decoration:none;color:var(--acc)} #mc .code s{text-decoration:none;color:var(--ok)}
-#mc .code div{white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
-#mc .code div.on{opacity:1;transform:none}
-#mc .frame{position:absolute;right:0;top:50%;width:min(270px,46%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#1A1220;border:1px solid #3a3045;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px #0b0a0e;transform-origin:center}
-#mc .fbg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#FD6725 0%,#B2341A 35%,#2A1236 75%,#17101F 100%)}
-#mc .fring{position:absolute;width:150%;aspect-ratio:1;left:-25%;top:30%;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
-#mc .ftitle{position:absolute;left:8%;right:8%;top:24%;font:600 42px/.95 "Handjet",sans-serif;color:#fff;letter-spacing:0}
-#mc .ftitle span{display:inline-block}
-#mc .fbar{position:absolute;left:8%;top:56%;height:6px;width:0;background:#fff;border-radius:3px}
-#mc .fsub{position:absolute;left:8%;right:8%;top:61%;font:500 13px/1.4 "Instrument Sans",sans-serif;color:rgba(255,255,255,.85)}
-#mc .fcta{position:absolute;left:8%;right:8%;bottom:8%;background:#fff;color:#1A0E08;font:700 13px "Instrument Sans",sans-serif;text-align:center;padding:11px;border-radius:10px}
-#mc .fbadge{position:absolute;top:6%;left:8%;font:500 10px "JetBrains Mono",monospace;color:#fff;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:5px 8px;border-radius:99px}
-#mc .grid9{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;align-items:center;justify-items:center;pointer-events:none}
-#mc .grid9 .mini.p{height:100%;width:auto} #mc .grid9 .mini.q,#mc .grid9 .mini.l{width:100%;max-height:100%}
-#mc .mini{border-radius:12px;overflow:hidden;position:relative;opacity:0;transform:scale(.6);border:1px solid #3a3045}
-#mc .mini b{position:absolute;left:9%;right:9%;top:22%;font:600 20px/1 "Handjet",sans-serif;color:#fff}
-#mc .mini em{position:absolute;left:9%;bottom:9%;font:500 9px "JetBrains Mono",monospace;color:#fff;opacity:.8;font-style:normal}
-#mc .mini.p{aspect-ratio:9/16} #mc .mini.q{aspect-ratio:1} #mc .mini.l{aspect-ratio:16/9}
-#mc .scrollhint{white-space:nowrap;position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--mut)}
-/* hero pousado */
-#mc .hero{padding:40px 0 90px}
-#mc .kick{font:500 12px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
-#mc h1{font:500 clamp(52px,8.6vw,112px)/.92 "Handjet",sans-serif;letter-spacing:0;margin:16px 0 22px;max-width:1000px}
-#mc h1 em{font-style:normal;color:var(--acc)}
-#mc .hsub{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:720px;margin:0 0 30px}
-#mc .seals{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-#mc .seal{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);padding:9px 12px;border-radius:99px;color:var(--ink2)}
-#mc .gbox{margin-top:26px;display:inline-flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);padding:12px 16px;border-radius:12px;font-size:14px;color:var(--ink2);max-width:640px}
-#mc .gbox svg{flex:none}
-/* seções */
-#mc section.blk{padding:100px 0;border-top:1px solid var(--line)}
-#mc h3.t{font:500 clamp(42px,6vw,76px)/.95 "Handjet",sans-serif;letter-spacing:0;margin:12px 0 22px;max-width:860px}
-#mc .lead{color:var(--ink2);max-width:680px;font-size:18px}
-#mc .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-#mc .rv.in{opacity:1;transform:none}
-#mc .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:34px}
-#mc .cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
-#mc .cd .n{font:500 12px "JetBrains Mono",monospace;color:var(--acc)}
-#mc .cd h4{font:700 18px/1.3 "JetBrains Mono",monospace;letter-spacing:-.02em;margin:10px 0 8px}
-#mc .cd p{margin:0;color:var(--ink2);font-size:15.5px}
-#mc .from{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(253,103,37,.6)}
+#mc h1,#mc h2{font-family:"Handjet",sans-serif;font-weight:500;letter-spacing:0;text-wrap:balance;margin:0}
+#mc h1{font-size:clamp(50px,6.6vw,92px);line-height:.9}
+#mc h2{font-size:clamp(42px,5.4vw,68px);line-height:.94}
+#mc em{font-style:normal;color:var(--acc)}
+#mc h3{font:700 18px/1.35 "Instrument Sans",sans-serif;margin:0}
+#mc .lead{color:var(--ink2);font-size:18px;max-width:600px;margin:16px 0 0;text-wrap:pretty}
+#mc .nota{color:var(--mut);font-size:14px;line-height:1.5;margin:0}
+#mc section{position:relative;padding:104px 0}
+#mc section+section{border-top:1px solid var(--line)}
+
+/* botões */
+#mc .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;background:var(--acc);color:#140A05;font:700 17px/1.2 "Instrument Sans",sans-serif;padding:14px 26px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .2s}
+#mc .btn:hover{transform:translateY(-2px);background:#FF7A3D;box-shadow:0 14px 34px -12px rgba(253,103,37,.75)}
+#mc .btn:active{transform:translateY(0)}
+#mc .btn.sm{min-height:44px;padding:10px 18px;font-size:15px;border-radius:12px}
+#mc .btn.claro{background:transparent;color:var(--ink);border:1px solid #453E52}
+#mc .btn.claro:hover{background:var(--card);box-shadow:none}
+
+/* topo */
+#mc .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 20px 22px;background:linear-gradient(var(--bg) 66%,rgba(15,13,19,0));pointer-events:none}
+#mc .top a{pointer-events:auto}
+#mc .top img{display:block;height:32px;width:auto}
+#mc .top nav{display:flex;align-items:center;gap:18px}
+#mc .top nav a:not(.btn){font-size:15px;color:var(--ink2);text-decoration:none;padding:10px 0}
+#mc .top nav a:not(.btn):hover{color:var(--ink)}
+
+/* abertura: parede de vídeos */
+#mc .hero{padding:0;--wh:min(100svh,900px)}
+#mc .hero .in{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;align-items:center;min-height:var(--wh)}
+#mc .hero .lead{font-size:clamp(17px,1.5vw,20px);max-width:520px}
+#mc .hero .acao{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+#mc .hero .preco{margin:16px 0 0;font-size:15px;color:var(--ink2)}
+#mc .hero .preco b{color:var(--ink)}
+#mc .wall{height:var(--wh);overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent)}
+#mc .col{display:grid;gap:14px;align-content:start;align-self:start;animation:parede 34s ease-in-out infinite alternate}
+#mc .col:nth-child(2){animation-direction:alternate-reverse;animation-duration:40s}
+#mc .col:nth-child(3){animation-duration:29s;animation-delay:-9s}
+@keyframes parede{from{transform:translateY(0)}to{transform:translateY(calc(-100% + var(--wh)))}}
+#mc .wall video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--card)}
+
+/* pedido que vira vídeo */
+#mc .demo{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:64px;align-items:center}
+#mc .ped{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+#mc .ped .cab{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+#mc .ped .cab i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+#mc .ped p{margin:0;padding:20px;font:15.5px/1.75 "JetBrains Mono",monospace;color:var(--ink)}
+#mc .ped p+p{padding-top:0}
+#mc .ped span{transition:opacity .18s}
+.js #mc .ped span{opacity:.14}
+.js #mc .ped span.ok{opacity:1}
+#mc .demo .nota{margin-top:16px}
+#mc .fone{position:relative;border:0;padding:0;background:#000;width:100%;aspect-ratio:9/16;border-radius:30px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 7px #0b0a0e,0 0 0 8px #3a3045,0 50px 90px -40px #000;color:#fff;display:block}
+#mc .fone video{width:100%;height:100%;object-fit:cover;display:block}
+#mc .som{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;background:rgba(15,13,19,.82);color:#fff;font:600 14px/1 "Instrument Sans",sans-serif;padding:13px 17px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+#mc .som svg{width:14px;height:14px;fill:currentColor}
+#mc button:hover>.som{background:var(--acc);color:#140A05}
+
+/* vitrine */
+#mc .vit-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+#mc .setas{display:flex;gap:10px;flex:none}
+#mc .setas button{width:48px;height:48px;border-radius:50%;border:1px solid #453E52;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+#mc .setas button:hover{background:var(--card);border-color:var(--acc)}
+#mc .setas svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mc .abas{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+#mc .abas button{min-height:44px;font:600 15px "Instrument Sans",sans-serif;color:var(--ink2);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+#mc .abas button:hover{border-color:#5a5168;color:var(--ink)}
+#mc .abas button.on{background:var(--ink);border-color:var(--ink);color:#15121A}
+#mc .trilho{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(20px,calc((100% - 1080px)/2));padding:30px max(20px,calc((100% - 1080px)/2)) 6px;scrollbar-width:none}
+#mc .trilho::-webkit-scrollbar{display:none}
+#mc .cartao{flex:none;width:272px;scroll-snap-align:start}
+#mc .cartao button{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;background:var(--card);border-radius:22px;overflow:hidden;cursor:pointer}
+#mc .cartao video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#mc .cartao button:hover video{transform:scale(1.03)}
+#mc .cartao h3{margin:16px 0 4px}
+#mc .cartao p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+#mc .vit .nota{margin-top:22px}
+
+/* vídeo em tela cheia */
+#mcPf{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(8,7,10,.95);padding:16px}
+#mcPf.on{display:flex}
+#mcPf video{max-height:calc(100svh - 130px);max-width:100%;border-radius:18px;background:#000}
+#mcPf .x{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;border:1px solid #453E52;background:#1C1823;color:#fff;cursor:pointer;display:grid;place-items:center;z-index:2}
+#mcPf .x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* Magda + vídeo com voz */
+#mc .magda{display:grid;grid-template-columns:340px minmax(0,1fr);gap:72px;align-items:center}
+#mc .vsl-box{position:relative;width:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--card);cursor:pointer}
+#mc .vsl-box video{width:100%;height:100%;object-fit:cover;display:block}
+#mc .vsl-som{position:absolute;inset:0;border:0;background:none;cursor:pointer;padding:0}
+#mc .vsl-som .som{bottom:28px;background:var(--acc);color:#140A05;font-size:16px;padding:16px 22px}
+#mc .vsl-bar{position:absolute;inset:auto 0 0;height:6px;background:rgba(20,17,22,.3)}
+#mc .vsl-bar i{display:block;height:100%;width:0;background:var(--acc)}
+#mc .quem{display:flex;gap:18px;align-items:center;margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+#mc .quem img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 12%;flex:none}
+#mc .quem p{margin:4px 0 0;color:var(--ink2);font-size:16px;line-height:1.5}
+
 /* comparador */
-#mc .cmp{position:relative;margin-top:36px;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/8;max-height:460px;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#000}
-#mc .cmp .side{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-#mc .cmp .gen{background:radial-gradient(100% 90% at 30% 20%,#5c3b2a,#20141a 70%)}
-#mc .cmp .wri{background:radial-gradient(100% 90% at 70% 20%,#FD6725,#7a2412 50%,#1b1020 100%);clip-path:inset(0 0 0 var(--x,50%))}
-#mc .cmp .word{font:600 clamp(40px,8vw,100px)/1 "Handjet",sans-serif;color:#fff;letter-spacing:0}
-#mc .cmp .gen .word{color:#f3d9c9}
-#mc .cmp .lab{position:absolute;bottom:18px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.45);padding:7px 10px;border-radius:8px}
-#mc .cmp .gen .lab{left:18px} #mc .cmp .wri .lab{right:18px}
-#mc .cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
-#mc .cmp .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px}
-#mc .quote{font:700 clamp(19px,2.4vw,28px)/1.3 "JetBrains Mono",monospace;letter-spacing:-.02em;margin-top:34px;max-width:900px}
-#mc .quote b{color:var(--acc)}
-/* takes */
-#mc .takes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:34px}
-#mc .take{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
-#mc .take .clap{display:inline-flex;gap:8px;align-items:center;font:500 12px "JetBrains Mono",monospace;color:#140A05;background:var(--acc);padding:6px 10px;border-radius:6px}
-#mc .take h4{font:700 21px/1.25 "JetBrains Mono",monospace;letter-spacing:-.02em;margin:16px 0 10px}
-#mc .take p{color:var(--ink2);margin:0}
-#mc .take svg{position:absolute;right:20px;top:20px;opacity:.6}
-#mc .draw path{stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
-#mc .rv.in .draw path,#mc .rv.in.draw path{stroke-dashoffset:0}
-/* programa */
-#mc .prog-list{margin-top:34px;border-top:1px solid var(--line)}
-#mc .pl{display:grid;grid-template-columns:70px 1fr 90px;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-#mc .pl .i{font:500 13px "JetBrains Mono",monospace;color:var(--acc)}
-#mc .pl h5{font:700 17px/1.3 "JetBrains Mono",monospace;letter-spacing:-.02em;margin:0 0 4px}
-#mc .pl p{margin:0;color:var(--ink2);font-size:15.5px}
-#mc .pl .d{font:500 13px "JetBrains Mono",monospace;color:var(--mut);text-align:right}
-/* expert */
-#mc .exp{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:44px;align-items:center;margin-top:30px}
-#mc .ph{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#2A2234,#17131D);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
-#mc .ph span{font:600 160px "Handjet",sans-serif;color:rgba(253,103,37,.25)}
-#mc .ph picture,#mc .ph img{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mc .ph img{object-fit:cover;object-position:50% 18%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-#mc .ph:hover img{transform:scale(1.03)}
-#mc .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(253,103,37,.25);pointer-events:none}
-#mc .ph small{position:absolute;bottom:14px;font:500 11px "JetBrains Mono",monospace;color:var(--mut)}
-#mc .stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px}
-#mc .stats b{display:block;font:600 56px/1 "Handjet",sans-serif;color:var(--acc)}
-#mc .stats span{font-size:14px;color:var(--mut)}
-/* lotes */
-#mc .lotes{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:34px}
-#mc .lote{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;transition:opacity .3s}
-#mc .lote .st{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--mut)}
-#mc .lote .pr{font:600 76px/1 "Handjet",sans-serif;margin:14px 0 6px}
-#mc .lote .pr small{font-size:22px;vertical-align:top;margin-right:4px}
-#mc .lote .ate{color:var(--mut);font-size:14px;margin-bottom:20px}
-#mc .lote.on{border-color:var(--acc);box-shadow:0 0 0 4px rgba(253,103,37,.15)}
-#mc .lote.on .st{color:var(--acc)}
-#mc .lote.off{opacity:.45}
-#mc .lote.off .btn,#mc .lote.next .btn{pointer-events:none;background:var(--line);color:var(--mut)}
-#mc .inc{margin-top:30px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-#mc .inc div{display:flex;gap:10px;color:var(--ink2);font-size:15.5px}
-#mc .inc div::before{content:"✓";color:var(--acc);font-weight:700}
-/* faq */
-#mc details{border-bottom:1px solid var(--line);padding:20px 0}
-#mc details:first-of-type{border-top:1px solid var(--line);margin-top:30px}
-#mc summary{cursor:pointer;list-style:none;font:700 16.5px/1.4 "JetBrains Mono",monospace;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:20px}
+#mc .cmp{position:relative;margin-top:36px;border-radius:22px;overflow:hidden;height:min(400px,56vw);min-height:230px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;background:#000;--x:50%}
+#mc .cmp .lado{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 20px}
+#mc .cmp .ger{background:radial-gradient(100% 90% at 30% 20%,#5c3b2a,#20141a 70%)}
+#mc .cmp .esc{background:radial-gradient(100% 90% at 70% 20%,#FD6725,#7a2412 50%,#1b1020 100%);clip-path:inset(0 0 0 var(--x))}
+#mc .cmp b{font:600 clamp(38px,8vw,100px)/1 "Handjet",sans-serif;color:#fff}
+#mc .cmp .ger b{color:#f3d9c9;filter:url(#mcwarp)}
+#mc .cmp span{position:absolute;bottom:16px;font-size:14px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:7px 12px;border-radius:8px}
+#mc .cmp .ger span{left:16px}#mc .cmp .esc span{right:16px}
+#mc .cmp .puxa{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+#mc .cmp .puxa svg{position:absolute;top:50%;left:50%;width:46px;height:46px;transform:translate(-50%,-50%);background:#fff;border-radius:50%;padding:12px;stroke:#15121A;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#mc .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+#mc .cmp:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+
+/* dentro da comunidade */
+#mc .curso{margin-top:40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+#mc .curso .t{font:500 40px/1 "Handjet",sans-serif;margin:0 0 12px}
+#mc .curso p{color:var(--ink2);margin:0 0 14px}
+#mc .mod{border-top:1px solid var(--line)}
+#mc .mod:last-child{border-bottom:1px solid var(--line)}
+#mc summary{cursor:pointer;list-style:none;min-height:60px;padding:16px 0;font:600 17px/1.4 "Instrument Sans",sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px}
 #mc summary::-webkit-details-marker{display:none}
-#mc summary::after{content:"+";color:var(--acc);font-family:"JetBrains Mono",monospace;transition:transform .3s}
-#mc details[open] summary::after{transform:rotate(45deg)}
-#mc details p{color:var(--ink2);margin:12px 0 0;max-width:760px}
-/* final */
-#mc .final{text-align:center;padding:130px 0}
-#mc .final h3.t{margin-left:auto;margin-right:auto}
-#mc footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--mut);font-size:13px}
-#mc .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(28,24,35,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 16px;transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-#mc .sticky.show{transform:none}
-#mc .sticky span{font-size:13px;color:var(--ink2)}
-#mc [data-perfil]{display:none}
-#mc[data-p="abertura"] [data-perfil~="abertura"],#mc[data-p="conscienciosidade"] [data-perfil~="conscienciosidade"],#mc[data-p="neuroticismo"] [data-perfil~="neuroticismo"]{display:revert}
-/* mobile */
-@media (max-width:820px){
-  #mc .stage{height:490vh}
-  #mc .cap{left:20px;right:20px;top:auto;bottom:7vh;transform:none;width:auto}
-  #mc .capset{min-height:170px}
-  #mc .cap h2{font-size:46px}
-  #mc .capset>div.hook h2{font-size:36px}
-  #mc .capset>div.hook p{font-size:15px}
-  #mc .rig{left:20px;right:20px;width:auto;top:11vh;transform:none;height:50vh}
-  #mc .code{width:62%;font-size:10.5px}
-  #mc .frame{width:44%}
-  #mc .exp{grid-template-columns:1fr}
-  #mc .pl{grid-template-columns:44px 1fr}
-  #mc .pl .d{grid-column:2;text-align:left}
-  #mc .sticky{display:flex}
-  #mc .top .btn{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  #mc .rv{opacity:1;transform:none;transition:none}
-  #mc .caret{animation:none}
-  #mc .stage{height:auto}
-  #mc .pin{position:relative;height:auto;padding:110px 20px 40px;display:block}
-  #mc .cap,#mc .rig{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto;margin:0 auto;max-width:520px}
-  #mc .rig{height:520px;margin-top:20px}
-}
+#mc summary small{margin-left:auto;font-size:14px;font-weight:500;color:var(--mut);white-space:nowrap}
+#mc summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+#mc details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#mc .mod ul{list-style:none;margin:0;padding:0 0 18px}
+#mc .mod li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;color:var(--ink2);font-size:16px}
+#mc .mod li span{color:var(--mut);font-variant-numeric:tabular-nums}
 
-/* logo */
-#mc .logo img{display:block;height:32px;width:auto}
-/* galeria */
-#mc .gal{display:grid;gap:18px;grid-template-columns:1fr 1fr 1.3fr;margin-top:36px;align-items:start}
-#mc .gcol{display:grid;gap:18px}
-#mc .vcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;will-change:transform}
-#mc .vwrap{position:relative;background:#000}
-#mc .vwrap video{display:block;width:100%;height:auto}
-#mc .snd{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:rgba(15,13,19,.72);backdrop-filter:blur(8px);color:#fff;font:500 12px "JetBrains Mono",monospace;padding:9px 12px;border-radius:99px;transition:background .25s,transform .25s}
-#mc .snd:hover{transform:scale(1.05)}
-#mc .snd.on{background:var(--acc);color:#140A05}
-#mc .snd .bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
-#mc .snd .bars i{width:2px;background:currentColor;height:4px;border-radius:1px}
-#mc .snd.on .bars i{animation:mceq .8s ease-in-out infinite}
-#mc .snd.on .bars i:nth-child(2){animation-delay:.15s}#mc .snd.on .bars i:nth-child(3){animation-delay:.3s}
-@keyframes mceq{50%{height:12px}}
-#mc .vmeta{padding:14px 16px 16px}
-#mc .vmeta .t{font:500 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
-#mc .vmeta p{margin:6px 0 0;color:var(--ink2);font-size:14px;line-height:1.5}
-#mc .vmeta p b{color:var(--ink);font-weight:600}
-#mc .proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-/* faixa de vídeos */
-#mc .vband{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2);position:relative;z-index:2}
-#mc .vtrack{display:flex;gap:16px;width:max-content;animation:mcmq 48s linear infinite}
-#mc .vband:hover .vtrack{animation-play-state:paused}
-@keyframes mcmq{to{transform:translateX(-50%)}}
-#mc .vt{height:190px;border-radius:14px;overflow:hidden;flex:none;border:1px solid var(--line);background:#000}
-#mc .vt video{height:100%;width:auto;display:block}
-#mc .vt.txt{display:grid;place-items:center;padding:0 34px;font:600 64px/1 "Handjet",sans-serif;color:var(--ink);background:var(--card)}
-#mc .vt.txt.o{color:#140A05;background:var(--acc)}
-/* cursor */
-#mc .cur{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(253,103,37,.16),transparent 62%);opacity:0;transition:opacity .4s}
-#mc .cur.on{opacity:1}
-#mc .btn{will-change:transform}
-@media (max-width:820px){
-  #mc .gal{grid-template-columns:1fr 1fr}
-  #mc .gcol{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:start}
-  #mc .vt{height:140px} #mc .vt.txt{font-size:46px;padding:0 22px}
-  #mc .vmeta p{font-size:13px}
-}
-@media (max-width:520px){ #mc .gcol{grid-template-columns:1fr} }
-@media (prefers-reduced-motion:reduce){#mc .vtrack{animation:none}#mc .cur{display:none}}
-#mc .mascot{position:absolute;left:50%;bottom:0;height:calc(100% - 96px);width:auto;max-width:100%;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 24px 50px rgba(253,103,37,.28))}
-#mc .mglow{position:absolute;left:50%;bottom:4%;width:80%;height:50%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(253,103,37,.22),transparent);pointer-events:none}
-
-/* destaque: poucos cliques + referências */
-#mc .clk{padding:110px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
-#mc .clk h2.big{font:500 clamp(48px,8.4vw,116px)/.9 "Handjet",sans-serif;margin:14px 0 22px;max-width:1040px}
-#mc .clk h2.big em{font-style:normal;color:var(--acc)}
-#mc .clk-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;margin-top:40px}
-#mc .clk-steps{display:grid;gap:14px}
-#mc .clk-st{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:border-color .3s,transform .3s}
-#mc .clk-st.on{border-color:var(--acc);transform:translateX(6px)}
-#mc .clk-st .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(253,103,37,.12);color:var(--acc);font:600 26px "Handjet",sans-serif}
-#mc .clk-st h4{font:700 17px/1.3 "JetBrains Mono",monospace;letter-spacing:-.02em;margin:2px 0 6px}
-#mc .clk-st p{margin:0;color:var(--ink2);font-size:15px}
-#mc .clk-demo{position:relative;height:520px}
-#mc .clk-phone{position:absolute;right:6%;top:0;width:250px;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid #3a3045;box-shadow:0 0 0 6px #0b0a0e,0 40px 80px -30px #000;background:#000}
-#mc .clk-phone video{width:100%;height:100%;object-fit:cover;display:block}
-#mc .ref{position:absolute;left:0;width:150px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 20px 40px -20px #000;animation:mcref 6s ease-in-out infinite}
-#mc .ref .im{height:96px}
-#mc .ref span{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--ink2);padding:8px 10px}
-#mc .ref.r1{top:20px;animation-delay:0s}#mc .ref.r2{top:190px;left:30px;animation-delay:2s}#mc .ref.r3{top:360px;animation-delay:4s}
-@keyframes mcref{0%,100%{transform:translateX(0) rotate(-3deg)}45%{transform:translateX(60px) rotate(0)}55%{transform:translateX(60px) rotate(0)}}
-#mc .clk-flow{position:absolute;left:150px;right:calc(6% + 250px);top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 16px);opacity:.6;animation:mcflow 1s linear infinite}
-@keyframes mcflow{to{background-position:16px 0}}
-#mc .clk-click{position:absolute;right:calc(6% + 40px);bottom:-14px;display:flex;gap:8px}
-#mc .clk-click b{font:500 12px "JetBrains Mono",monospace;padding:8px 12px;border-radius:99px;background:var(--acc);color:#140A05}
-#mc .clk-click b.g{background:var(--card);color:var(--ink2);border:1px solid var(--line)}
-@media (max-width:820px){
-  #mc .clk-grid{grid-template-columns:1fr}
-  #mc .clk-demo{height:440px}
-  #mc .clk-phone{width:210px;right:0}
-  #mc .ref{width:120px}#mc .ref .im{height:74px}
-  #mc .ref.r2{top:160px;left:14px}#mc .ref.r3{top:300px}
-  #mc .clk-flow{left:120px;right:210px}
-}
-@media (prefers-reduced-motion:reduce){#mc .ref,#mc .clk-flow{animation:none}}
-
-/* portfólio: vídeos reais feitos com o método */
-#mc .pf{padding:110px 0;border-top:1px solid var(--line);position:relative;overflow:hidden}
-#mc .pf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-#mc .pf-nav{display:flex;gap:10px}
-#mc .pf-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 20px "JetBrains Mono",monospace;cursor:pointer;transition:border-color .25s,background .25s}
-#mc .pf-nav button:hover{border-color:var(--acc);background:rgba(253,103,37,.12)}
-#mc .pf-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#mc .pf-track::-webkit-scrollbar{display:none}
-#mc .pf-it{flex:none;width:300px;scroll-snap-align:start}
-#mc .pf-ph{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:1px solid #3a3045;box-shadow:0 0 0 6px #0b0a0e,0 40px 80px -36px #000;background:#000;transition:transform .35s}
-#mc .pf-it:hover .pf-ph{transform:translateY(-6px)}
-#mc .pf-ph video{width:100%;height:100%;object-fit:cover;display:block}
-#mc .pf-full{position:absolute;left:12px;top:12px;border:0;cursor:pointer;background:rgba(15,13,19,.72);backdrop-filter:blur(8px);color:#fff;font:500 12px "JetBrains Mono",monospace;padding:9px 12px;border-radius:99px}
-#mc .pf-full:hover{background:var(--acc);color:#140A05}
-#mc .pf-meta{padding:16px 4px 0}
-#mc .pf-meta .tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-#mc .pf-meta .tg span{font:500 11px "JetBrains Mono",monospace;color:var(--acc);border:1px solid rgba(253,103,37,.35);padding:4px 8px;border-radius:99px}
-#mc .pf-meta h4{font:700 16px/1.3 "JetBrains Mono",monospace;letter-spacing:-.02em;margin:0 0 6px}
-#mc .pf-meta p{margin:0;color:var(--ink2);font-size:14.5px}
-#mc .pf-next .pf-ph{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#141119 0 14px,#17141D 14px 28px);border-style:dashed}
-#mc .pf-next .pf-ph div{padding:24px;font:500 15px/1.5 "JetBrains Mono",monospace;color:var(--mut)}
-#mc .pf-next .pf-ph b{display:block;font:500 54px "Handjet",sans-serif;color:var(--acc);margin-bottom:6px}
-#mcPf{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(8,7,10,.9);backdrop-filter:blur(10px);padding:20px}
-#mcPf.on{display:grid}
-#mcPf video{max-height:88vh;max-width:100%;border-radius:20px;background:#000}
-#mcPf button{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;border:1px solid #3a3045;background:#1C1823;color:#fff;font-size:22px;cursor:pointer}
-@media (max-width:820px){#mc .pf-it{width:72vw;max-width:290px}#mc .pf-nav{display:none}}
-/* abas por nicho */
-#mc .pf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
-#mc .pf-tabs button{font:600 14px "Instrument Sans",sans-serif;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 16px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-#mc .pf-tabs button:hover{border-color:rgba(253,103,37,.6);color:var(--ink)}
-#mc .pf-tabs button.on{background:var(--acc);border-color:var(--acc);color:#140A05}
-#mc .pf-tabs + .pf-track{padding-top:26px}
-#mc .pf-it.foco .pf-ph{box-shadow:0 0 0 6px #0b0a0e,0 0 0 8px var(--acc),0 40px 80px -36px #000}
-#mc .pf-nota{margin:18px 0 0;font-size:13px;color:var(--mut)}
-@media (max-width:820px){#mc .pf-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}#mc .pf-tabs::-webkit-scrollbar{display:none}#mc .pf-tabs button{flex:none}}
 /* calculadora */
-#mc .calc{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
-#mc .calc-modos{display:inline-flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;flex-wrap:wrap}
-#mc .calc-modos button{font:600 15px "Instrument Sans",sans-serif;color:var(--ink2);background:none;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}
-#mc .calc-modos button.on{background:var(--acc);color:#140A05}
-#mc .calc-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:stretch}
-#mc .calc-in{display:grid;gap:22px;align-content:start}
+#mc .calc{margin-top:36px;background:var(--card);border-radius:24px;padding:28px}
+#mc .calc-modos{display:inline-flex;gap:4px;background:var(--bg);border-radius:14px;padding:4px}
+#mc .calc-modos button{min-height:44px;font:600 15px "Instrument Sans",sans-serif;color:var(--ink2);background:none;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+#mc .calc-modos button.on{background:var(--ink);color:#15121A}
+#mc .calc-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:28px;align-items:center}
+#mc .calc-in{display:grid;gap:22px}
 #mc .calc-in[hidden]{display:none}
 #mc .campo{display:block}
-#mc .campo .rot{display:flex;justify-content:space-between;gap:12px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-#mc .campo .rot b{font:600 24px/1 "Handjet",sans-serif;letter-spacing:0;color:var(--ink);text-transform:none}
-#mc .calc input[type=range]{width:100%;accent-color:var(--acc);height:28px;cursor:pointer}
-#mc .calc .qtd{display:flex;gap:8px;flex-wrap:wrap}
-#mc .calc .qtd button{min-width:52px;font:600 26px/1 "Handjet",sans-serif;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
-#mc .calc .qtd button.on{background:var(--acc);border-color:var(--acc);color:#140A05}
-#mc .calc-out{background:radial-gradient(120% 90% at 80% 0%,rgba(253,103,37,.16),transparent 60%),var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:center}
-#mc .calc-out .k{font:500 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-#mc .calc-out .big{font:600 clamp(58px,8vw,96px)/1 "Handjet",sans-serif;color:var(--acc);margin:10px 0 6px;font-variant-numeric:tabular-nums}
-#mc .calc-out .sub{color:var(--ink2);font-size:15px}
-#mc .calc-out .pill{align-self:flex-start;margin-top:18px;font:600 14px "Instrument Sans",sans-serif;color:var(--ink);background:rgba(253,103,37,.12);border:1px solid rgba(253,103,37,.45);border-radius:99px;padding:9px 14px}
-#mc .calc .aviso{margin:20px 0 0;font-size:13px;color:var(--mut)}
-@media (max-width:820px){#mc .calc{padding:20px}#mc .calc-corpo{grid-template-columns:1fr}#mc .calc-modos{display:flex}#mc .calc-modos button{flex:1;padding:11px 10px;font-size:14px}}
-/* ao vivo x gravado */
-#mc .vs{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr)) minmax(0,1.25fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
-#mc .vs>div{padding:16px 18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
-#mc .vs .cab{border-top:0;font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-top:20px;padding-bottom:14px}
-#mc .vs .cab.ao{color:var(--acc)}
-#mc .vs .crit{color:var(--ink);font-weight:600}
-#mc .vs .ao{background:rgba(253,103,37,.08);color:var(--ink);border-left:1px solid rgba(253,103,37,.45);border-right:0}
-#mc .vs>div[role=cell]{display:flex;gap:9px;align-items:flex-start}
-#mc .vs .ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 12px/1 "Instrument Sans",sans-serif;margin-top:1px;flex:none}
-#mc .vs .sim{background:var(--ok);color:#06210F}
-#mc .vs .nao{background:#3a3445;color:var(--ink2)}
-#mc .vs .talvez{background:#5a4a2a;color:#F5D58A}
-#mc .vs .vazio{padding:0;border-top:0}
-#mc .vs-cta{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-#mc .vs-cta p{margin:0;color:var(--mut);font-size:14px}
-@media (max-width:820px){
- #mc .vs{grid-template-columns:repeat(3,minmax(0,1fr))}
- #mc .vs .cab.c0{display:none}
- #mc .vs .crit{grid-column:1/-1;background:var(--bg2);padding:12px 14px}
- #mc .vs>div{padding:12px 10px;font-size:12.5px;line-height:1.4}
- #mc .vs>div[role=cell]{flex-direction:column;gap:6px}
- #mc .vs .cab{font-size:10px;letter-spacing:.06em;padding:14px 10px 10px}
+#mc .campo .rot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15.5px;color:var(--ink2);margin-bottom:10px}
+#mc .campo .rot b{font:600 26px/1 "Handjet",sans-serif;color:var(--ink)}
+#mc .calc input[type=range]{width:100%;accent-color:var(--acc);height:32px;cursor:pointer;margin:0}
+#mc .qtd{display:flex;gap:8px;flex-wrap:wrap}
+#mc .qtd button{min-width:50px;min-height:46px;font:600 24px/1 "Handjet",sans-serif;color:var(--ink2);background:var(--bg);border:0;border-radius:12px;cursor:pointer}
+#mc .qtd button.on{background:var(--ink);color:#15121A}
+#mc .calc-out .k{color:var(--ink2);font-size:16px}
+#mc .calc-out .big{font:600 clamp(64px,8vw,104px)/1 "Handjet",sans-serif;color:var(--acc);margin:6px 0;font-variant-numeric:tabular-nums}
+#mc .calc-out .sub{color:var(--ink2);font-size:16px}
+#mc .calc-out .pill{margin-top:16px;font-weight:600}
+#mc .calc .nota{margin-top:26px}
+
+/* preço */
+#mc .pag{margin:18px 0 0;text-align:center;color:var(--ink2);font-size:15.5px}
+#mc .dupla{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+#mc .item{display:flex;flex-direction:column}
+#mc .item .t{font:500 34px/1 "Handjet",sans-serif;margin:26px 0 10px}
+#mc .item>p{margin:0;color:var(--ink2)}
+#mc .item .ped{margin:0;height:300px;display:flex;flex-direction:column}
+#mc .item .ped p{opacity:1;margin:auto 0;font-size:19px;line-height:1.6;color:var(--ink)}
+#mc .item mark{background:none;color:var(--acc)}
+#mc .leque{position:relative;height:300px;overflow:hidden;border-radius:22px;background:var(--card)}
+#mc .leque img{position:absolute;top:34px;left:50%;width:min(212px,46%);height:auto;border-radius:8px;box-shadow:0 18px 40px -14px rgba(0,0,0,.7);transform:translateX(-50%)}
+#mc .leque img:nth-child(1){transform:translateX(-50%) translate(74%,22px) rotate(8deg)}
+#mc .leque img:nth-child(2){transform:translateX(-50%) translate(-74%,22px) rotate(-8deg)}
+#mc .oferta{margin-top:40px;background:var(--ink);color:#15121A;border-radius:26px;padding:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}
+#mc .oferta h3{font-size:20px}
+#mc .oferta .v{font:600 clamp(96px,11vw,148px)/.86 "Handjet",sans-serif;margin:16px 0 8px}
+#mc .oferta .ou{margin:0 0 24px;font-weight:600}
+#mc .oferta .btn{width:100%;font-size:18px;min-height:62px}
+#mc .oferta .pag{margin:16px 0 0;text-wrap:balance;color:#4B4456;font-size:15px;line-height:1.5}
+#mc .oferta ul{list-style:none;margin:0;padding:0}
+#mc .oferta li{padding:16px 0;border-bottom:1px solid #D9D2C5;color:#4B4456;font-size:16px;line-height:1.45}
+#mc .oferta li:first-child{padding-top:0}
+#mc .oferta li b{display:block;color:#15121A;font-size:18px}
+#mc .oferta .req{margin:20px 0 0;font-size:15.5px;line-height:1.5;color:#3E3848}
+#mc .mais{margin-top:56px;padding-top:30px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:36px}
+#mc .mais p{margin:6px 0 0;color:var(--ink2);max-width:640px}
+#mc .mais .btn{flex:none}
+#mc .passos{list-style:none;counter-reset:p;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+#mc .passos li{counter-increment:p}
+#mc .passos li::before{content:counter(p);display:block;font:600 44px/1 "Handjet",sans-serif;color:var(--acc);margin-bottom:8px}
+#mc .passos p{margin:4px 0 0;color:var(--ink2);font-size:16px;line-height:1.5}
+
+/* dúvidas */
+#mc .duv{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:start}
+#mc .duv details{border-top:1px solid var(--line)}
+#mc .duv details:last-child{border-bottom:1px solid var(--line)}
+#mc .duv details p{margin:0;padding:0 40px 22px 0;color:var(--ink2)}
+
+/* fechamento */
+#mc .final{padding:0;overflow:hidden}
+#mc .final .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+#mc .final .tx{padding:110px 0}
+#mc .final .btn{margin-top:28px}
+#mc .final .preco{margin:14px 0 0;color:var(--ink2);font-size:15px}
+#mc .final img{display:block;height:min(520px,60vh);width:auto;margin:0 auto;align-self:end}
+#mc footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+#mc footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
+
+/* barra de compra do celular */
+#mc .sticky{position:fixed;inset:auto 0 0;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:#1C1823;border-top:1px solid #3a3045;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#mc .sticky.show{transform:none}
+#mc .sticky p{margin:0;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+#mc .sticky b{display:block;font-size:16px;color:var(--ink)}
+
+/* entradas */
+.js #mc .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js #mc .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+ #mc section{padding:76px 0}
+ #mc .hero{padding:0 0 44px}
+ #mc .hero .in{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding:0}
+ #mc .hero .tx{padding:0 20px;order:2;margin-top:-8px}
+ #mc .wall{--wh:clamp(250px,44svh,460px);gap:9px;padding:0 9px;margin-top:58px;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 82%,transparent)}
+ #mc .col{gap:9px}
+ #mc .wall video{border-radius:12px}
+ #mc h1{font-size:clamp(46px,14.2vw,84px)}
+ #mc .hero .lead{margin-top:12px}
+ #mc .hero .acao{margin-top:20px}
+ #mc .hero .acao .btn:first-child{width:100%}
+ #mc .hero .acao .claro{display:none}
+ #mc .hero .preco{text-align:center;margin-top:12px}
+ #mc .top nav .btn{display:none}
+ #mc .top nav a:not(.btn){font-size:14.5px}
+ #mc .demo{grid-template-columns:minmax(0,1fr);gap:40px}
+ #mc .demo .fone{width:min(270px,76vw);margin:0 auto}
+ #mc .ped p{font-size:14.5px}
+ #mc .setas{display:none}
+ #mc .abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:24px -20px 0;padding:0 20px}
+ #mc .abas::-webkit-scrollbar{display:none}
+ #mc .abas button{flex:none}
+ #mc .cartao{width:66vw;max-width:272px}
+ #mc .trilho{gap:14px}
+ #mc .magda{grid-template-columns:minmax(0,1fr);gap:36px}
+ #mc .magda .tx{order:-1}
+ #mc .vsl-box{width:min(300px,80vw);margin:0 auto}
+ #mc .curso,#mc .duv{grid-template-columns:minmax(0,1fr);gap:28px}
+ #mc .calc{padding:20px;border-radius:20px}
+ #mc .calc-modos{display:flex}
+ #mc .calc-modos button{flex:1;padding:10px 8px;font-size:14.5px}
+ #mc .calc-corpo{grid-template-columns:minmax(0,1fr);gap:28px}
+ #mc .dupla{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:48px}
+ #mc .item .ped{height:auto}
+ #mc .item .ped p{margin:0}
+ #mc .leque{height:260px}
+ #mc .oferta{grid-template-columns:minmax(0,1fr);gap:30px;padding:30px 22px}
+ #mc .mais{flex-direction:column;align-items:stretch;gap:20px}
+ #mc .passos{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:44px}
+ #mc .passos li{display:grid;grid-template-columns:40px 1fr;column-gap:10px}
+ #mc .passos li::before{grid-row:1/3;margin:0}
+ #mc .final .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+ #mc .final .tx{padding:76px 0 34px}
+ #mc .final .btn{width:100%}
+ #mc .final .preco{text-align:center}
+ #mc .final img{height:320px}
+ #mc footer{padding-bottom:104px}
+ #mc .sticky{display:flex}
 }
-/* VSL no topo: vídeo de vendas com barra de progresso e o botão de compra embaixo */
-#mc .vsl{padding:84px 0 54px;position:relative;z-index:2}
-#mc .vsl .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
-#mc .vsl-k{font:500 12px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
-#mc .vsl-k b{color:var(--acc);font-weight:500}
-#mc .vsl-box{position:relative;width:min(100%,calc(66vh * 9 / 16));max-width:420px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#17141D;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.5),0 0 70px rgba(253,103,37,.18);cursor:pointer}
-#mc .vsl-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#mc .vsl-bar{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(20,17,22,.22);z-index:3}
-#mc .vsl-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);box-shadow:0 0 12px rgba(253,103,37,.8);transition:width .25s linear}
-#mc .vsl-som{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(15,13,19,.3);border:0;cursor:pointer;padding:20px}
-#mc .vsl-som span{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--acc);color:#140A05;border-radius:18px;padding:18px 24px;font:700 16px/1.3 "Instrument Sans",sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:vslPulse 1.6s ease-in-out infinite}
-#mc .vsl-som svg{width:38px;height:38px}
-@keyframes vslPulse{50%{transform:scale(1.05)}}
-#mc .vsl-pausa{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;background:rgba(15,13,19,.35)}
-#mc .vsl-box.pausado .vsl-pausa{display:flex}
-#mc .vsl-pausa svg{width:84px;height:84px}
-#mc .vsl-cta{margin-top:20px;width:min(100%,420px)}
-#mc .vsl-cta .btn{width:100%;justify-content:center;font-size:18px;padding:18px 24px}
-#mc .vsl-cta p{margin-top:10px;font-size:14px;color:var(--mut)}
-#mc .vsl-cta .mcFecha:not(:empty){display:block;color:var(--acc);font-weight:600;margin-bottom:2px}
-#mc .retoma{width:min(100%,560px);display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:rgba(253,103,37,.1);border:1px solid rgba(253,103,37,.55);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:16px}
-#mc .retoma[hidden]{display:none}
-#mc .retoma b{display:block;font-size:15px;color:var(--ink)}
-#mc .retoma span{display:block;font-size:13px;color:var(--ink2)}
-#mc .retoma .btn{flex:none}
-@media (prefers-reduced-motion:reduce){#mc .vsl-som span{animation:none}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #mc .col{animation:none}
+ .js #mc .rv{opacity:1;transform:none;transition:none}
+ .js #mc .ped span{opacity:1}
+}
+#mc h2,#mc h3{text-wrap:balance}
 </style>
 <!-- Meta Pixel - Workshop -->
 <script>
@@ -389,677 +301,366 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1432467972410871');
-fbq('track', 'PageView');
+/* só conta no site oficial: prévia e teste no computador ficam de fora */
+if(/uedaagency\.com\.br$/.test(location.hostname)){fbq('init', '1432467972410871');fbq('track', 'PageView')}
 </script>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1432467972410871&ev=PageView&noscript=1" alt=""></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mcwarp"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter></svg>
-<div id="mc" data-p="abertura">
-<div class="amb"></div><div class="cur" id="mcCur"></div><div class="grain"></div>
-<div class="prog" id="mcProg"></div>
-<div class="top"><a href="#" class="logo" aria-label="Motion Code"><img src="assets/logo-horizontal.png" alt="Motion Code" width="170" height="35"></a><a href="#lotes" class="btn sm">Garantir vaga</a></div>
+<div id="mc" data-p="curso">
+<!--
+  PÁGINA DO CURSO DE R$ 37 (curso + guia + skill de bônus)
+  · Compra: os botões com data-pay="curso" levam ao checkout da Kiwify. Cole o link em KIWIFY_CURSO, no script do fim.
+    Enquanto ele estiver vazio, os botões abrem o WhatsApp da Ueda.
+  · Vídeos: assets/v/nome-loop.mp4 é o trecho curto e mudo; data-full é o vídeo inteiro com som, que abre em tela cheia.
+  · A versão de workshop ao vivo com lotes está no Git, no commit 397c6c6.
+-->
+<header class="top">
+ <a href="#mc" aria-label="Motion Code"><img src="assets/logo-horizontal.png" alt="Motion Code" width="170" height="35"></a>
+ <nav><a href="https://www.uedaagency.com.br/membros/entrar">Já sou membro</a><a href="#entrar" class="btn sm">Quero o curso</a></nav>
+</header>
 <main>
 
-<!-- VSL: vídeo de vendas no topo, com barra de progresso e o botão de compra embaixo -->
-<section class="vsl" id="mcVsl"><div class="wrap">
- <div class="retoma" id="mcRetoma" hidden><div><b>Seu PIX ainda está esperando o pagamento.</b><span>A vaga só fica garantida quando o pagamento cai.</span></div><a class="btn sm" id="mcRetomaBtn" href="#lotes">Concluir pagamento</a></div>
- <div class="vsl-k">Assista antes de garantir <b>sua vaga</b></div>
- <div class="vsl-box" id="mcVslBox">
-  <video id="mcVslVid" src="assets/vsl.mp4" poster="assets/vsl-poster.jpg" muted playsinline autoplay preload="auto" aria-label="Vídeo de apresentação do Motion Code"></video>
-  <button class="vsl-som" id="mcVslSom" type="button" aria-label="Ativar o som e assistir do começo"><span><svg viewBox="0 0 24 24" fill="none" stroke="#140A05" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6"/><path d="M17 9l6 6"/></svg>Seu vídeo já começou<br>Toque para ouvir</span></button>
-  <div class="vsl-pausa" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="rgba(253,103,37,.95)"/><path d="M10 8l6 4-6 4z" fill="#140A05"/></svg></div>
+<!-- ABERTURA -->
+<section class="hero" data-sec="apresentacao"><div class="in">
+ <div class="tx">
+  <h1>Crie vídeos assim <em>só escrevendo</em></h1>
+  <p class="lead">Você conta a cena em português e o Claude monta o vídeo com a sua marca. O curso mostra cada passo, da instalação ao vídeo pronto para postar.</p>
+  <div class="acao"><a class="btn" data-pay="curso" href="https://pay.kiwify.com.br/jDq1pxs">Quero o curso por R$ 37</a><a class="btn claro" href="#vitrine">Ver os vídeos</a></div>
+  <p class="preco"><b>Curso, guia e skill</b> com acesso na hora</p>
+ </div>
+ <div class="wall" aria-hidden="true">
+  <div class="col">
+   <video poster="assets/v/brasa.jpg" src="assets/v/brasa-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/reinos.jpg" src="assets/v/reinos-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/aurora.jpg" src="assets/v/aurora-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/cada.jpg" src="assets/v/cada-loop.mp4" muted loop playsinline preload="none"></video>
+  </div>
+  <div class="col">
+   <video poster="assets/v/lirio.jpg" src="assets/v/lirio-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/passo-leve.jpg" src="assets/v/passo-leve-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/koi.jpg" src="assets/v/koi-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/forca-total.jpg" src="assets/v/forca-total-loop.mp4" muted loop playsinline preload="none"></video>
+  </div>
+  <div class="col">
+   <video poster="assets/v/amanha.jpg" src="assets/v/amanha-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/historia.jpg" src="assets/v/historia-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/brasa.jpg" src="assets/v/brasa-loop.mp4" muted loop playsinline preload="none"></video>
+   <video poster="assets/v/reinos.jpg" src="assets/v/reinos-loop.mp4" muted loop playsinline preload="none"></video>
+  </div>
+ </div>
+</div></section>
+
+<!-- O PEDIDO E O RESULTADO: texto real da aula "Brasa Burger" -->
+<section data-sec="cliques"><div class="wrap demo">
+ <div>
+  <h2 class="rv">O pedido virou <em>este vídeo</em></h2>
+  <p class="lead rv">Foi este o texto que a Magda escreveu para o Claude na aula. Sem linha do tempo e sem After Effects.</p>
+  <div class="ped rv" id="mcPed">
+   <div class="cab"><i></i>Pedido enviado ao Claude</div>
+   <p>Promoção de terça da hamburgueria Brasa Burger: 2 smash burgers por R$ 39, só às terças. Quero o fundo escuro, o produto grande no centro, o texto enorme entrando no ritmo e cortes rápidos.</p>
+   <p>Preto, amarelo mostarda e vermelho. Fonte bem grossa, em caixa alta. Vertical, 15 segundos.</p>
+  </div>
+  <p class="nota rv">O hambúrguer é imagem criada com IA. O texto, o ritmo e a animação foram escritos pelo Claude. A Brasa Burger é uma marca criada para a aula.</p>
+ </div>
+ <button class="fone rv" type="button" data-full="assets/v/brasa.mp4" aria-label="Assistir ao vídeo da Brasa Burger com som">
+  <video poster="assets/v/brasa.jpg" src="assets/v/brasa-loop.mp4" muted loop playsinline preload="none"></video>
+  <span class="som"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Assistir com som</span>
+ </button>
+</div></section>
+
+<!-- VITRINE -->
+<section class="vit" id="vitrine" data-sec="portfolio">
+ <div class="wrap">
+  <div class="vit-top">
+   <div><h2 class="rv">Um estilo para <em>cada negócio</em></h2><p class="lead rv">Mude a referência e o vídeo muda de cara. Toque em qualquer um para assistir inteiro.</p></div>
+   <div class="setas"><button type="button" data-d="-1" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="abas" id="mcAbas" role="group" aria-label="Escolha um tipo de negócio">
+   <button type="button" data-n="loja">Loja</button><button type="button" data-n="academia">Academia</button><button type="button" data-n="aula">Aula e conteúdo</button><button type="button" data-n="agencia">Agência</button><button type="button" data-n="clinica">Clínica</button><button type="button" data-n="evento">Evento</button><button type="button" data-n="ilustracao">Ilustração</button>
+  </div>
+ </div>
+ <!-- Para adicionar um vídeo: copie um <article class="cartao">, troque os arquivos, o título e o texto. Nicho novo pede um botão igual em #mcAbas. -->
+ <div class="trilho" id="mcTrilho">
+  <article class="cartao" data-nicho="loja"><button type="button" data-full="assets/v/passo-leve.mp4" aria-label="Assistir ao lançamento do tênis Passo Leve"><video poster="assets/v/passo-leve.jpg" src="assets/v/passo-leve-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Lançamento de tênis</h3><p>O tênis cai na tela, se desmonta em camadas e volta inteiro com o preço.</p></article>
+  <article class="cartao" data-nicho="loja"><button type="button" data-full="assets/v/aurora.mp4" aria-label="Assistir à Semana do Cliente"><video poster="assets/v/aurora.jpg" src="assets/v/aurora-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Semana do Cliente</h3><p>O perfume explode em ingredientes e o preço cai no próprio rótulo.</p></article>
+  <article class="cartao" data-nicho="academia"><button type="button" data-full="assets/v/forca-total.mp4" aria-label="Assistir à chamada da academia"><video poster="assets/v/forca-total.jpg" src="assets/v/forca-total-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Primeira aula grátis</h3><p>A palavra acende atrás da atleta e a tela treme no convite.</p></article>
+  <article class="cartao" data-nicho="aula"><button type="button" data-full="assets/v/reinos.mp4" aria-label="Assistir à aula de História"><video poster="assets/v/reinos.jpg" src="assets/v/reinos-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Aula de História</h3><p>Conteúdo denso explicado em 50 segundos, com cara de documentário.</p></article>
+  <article class="cartao" data-nicho="agencia"><button type="button" data-full="assets/v/amanha.mp4" aria-label="Assistir ao Reels da Ueda"><video poster="assets/v/amanha.jpg" src="assets/v/amanha-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Reels da Ueda</h3><p>Um vídeo com humor para o Instagram, com a voz da Magda.</p></article>
+  <article class="cartao" data-nicho="clinica"><button type="button" data-full="assets/v/lirio.mp4" aria-label="Assistir à agenda aberta da clínica"><video poster="assets/v/lirio.jpg" src="assets/v/lirio-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Agenda aberta</h3><p>Os horários vão sendo preenchidos até o toque no das 14h.</p></article>
+  <article class="cartao" data-nicho="evento"><button type="button" data-full="assets/pf-cada.mp4" aria-label="Assistir ao convite da CADA"><video poster="assets/v/cada.jpg" src="assets/v/cada-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Convite da CADA</h3><p>Chamada para um workshop técnico de câmbio automático.</p></article>
+  <article class="cartao" data-nicho="ilustracao"><button type="button" data-full="assets/v/koi.mp4" aria-label="Assistir ao lago de carpas"><video poster="assets/v/koi.jpg" src="assets/v/koi-loop.mp4" muted loop playsinline preload="none"></video></button><h3>Lago de carpas</h3><p>Aquarela animada em código, do desenho ao movimento.</p></article>
+ </div>
+ <div class="wrap"><p class="nota">Vídeos feitos pela Ueda com o Claude, alguns com imagens criadas por IA. Passo Leve, Aurora, Clínica Lírio e Força Total são marcas criadas para os exemplos.</p></div>
+</section>
+
+<!-- VÍDEO COM VOZ + QUEM ENSINA -->
+<section data-sec="vsl"><div class="wrap magda">
+ <div class="vsl-box rv" id="mcVslBox">
+  <video id="mcVslVid" src="assets/v/vsl.mp4" poster="assets/v/vsl.jpg" muted playsinline preload="none" aria-label="Magda explica como o vídeo é escrito"></video>
+  <button class="vsl-som" id="mcVslSom" type="button" aria-label="Ligar o som e assistir do começo"><span class="som"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Ouvir a Magda</span></button>
   <div class="vsl-bar"><i id="mcVslBar"></i></div>
  </div>
- <div class="vsl-cta"><a href="#lotes" class="btn">Garantir minha vaga · <span class="mcPreco">R$ 37</span></a><p><span class="mcFecha"></span>Ao vivo com a Magda · garantia de 7 dias</p></div>
+ <div class="tx">
+  <h2 class="rv">Este vídeo também <em>foi escrito</em></h2>
+  <p class="lead rv">Em menos de 2 minutos a Magda mostra a diferença entre gerar e escrever um vídeo, e por que você não precisa saber editar nem programar.</p>
+  <div class="quem rv"><picture><source srcset="assets/magda.webp" type="image/webp"><img src="assets/magda.jpg" alt="Magda, fundadora da Ueda Agency" width="84" height="84" loading="lazy" decoding="async"></picture>
+   <div><h3>Quem ensina é a Magda</h3><p>Designer há mais de 15 anos e fundadora da Ueda Agency, com mais de 500 clientes atendidos. Hoje cria motion para clientes com o Claude.</p></div></div>
+ </div>
 </div></section>
 
-<!-- PALCO: os 3 takes acontecendo no scroll -->
-<div class="stage" id="mcStage">
- <div class="pin">
-  <div class="cap">
-   <div class="capset" id="mcCaps">
-    <div class="on hook"><div class="k">Workshop ao vivo · 26/11</div><h2>Mais vídeos. <em>Menos tempo editando.</em></h2><p>Produza mais conteúdos motion com IA e ganhe tempo para atender novos clientes.</p></div>
-    <div class="hook"><div class="k">Referências + IA</div><h2>Viu um motion incrível e quer criar <em>algo parecido?</em></h2><p>Aprenda a usar referências para desenvolver animações com IA e a sua identidade visual.</p></div>
-    <div><div class="k">Take 1 · Roteiro</div><h2>Você descreve a cena.</h2><p>Em português, do jeito que você explicaria para alguém da sua equipe.</p></div>
-    <div><div class="k">Take 2 · Código</div><h2>O Claude escreve cada quadro.</h2><p>Em código. Por isso cada letra, cor e logo saem exatos.</p></div>
-    <div><div class="k">O resultado</div><h2>Motion pronto, com a sua marca.</h2><p>Sem timeline, sem After Effects, sem texto distorcido.</p></div>
-    <div><div class="k">Take 3 · Render</div><h2>Um vira nove.</h2><p>Três formatos, três chamadas. O mesmo molde, nove criativos para testar.</p></div>
-   </div>
-  </div>
-  <div class="rig" id="mcRig">
-   <div class="mglow" id="mcGlow"></div>
-   <video class="mascot" id="mcMascot" muted loop playsinline autoplay preload="auto" poster="assets/personagem.webp" aria-label="Magda digitando no notebook"></video>
-   <div class="prompt" id="mcPrompt"><div class="who">VOCÊ ESCREVEU</div><span id="mcTyped"></span><span class="caret"></span></div>
-   <div class="code" id="mcCode"></div>
-   <div class="frame" id="mcFrame">
-    <div class="fbg"></div><div class="fring" id="mcRing"></div>
-    <div class="fbadge" id="mcBadge">WORKSHOP AO VIVO</div>
-    <div class="ftitle" id="mcTitle"></div>
-    <div class="fbar" id="mcBar"></div>
-    <div class="fsub" id="mcSub">Crie motion para anúncios só descrevendo a cena.</div>
-    <div class="fcta" id="mcCta">26/11 · Garanta sua vaga</div>
-   </div>
-   <div class="grid9" id="mcGrid"></div>
-  </div>
-  <div class="scrollhint" id="mcHint">ROLE PARA RODAR O VÍDEO ↓</div>
+<!-- COMPARADOR -->
+<section data-sec="virada"><div class="wrap">
+ <h2 class="rv">Cada letra <em>sai certa</em></h2>
+ <p class="lead rv">A IA que gera vídeo desenha o texto e costuma errar. Aqui o texto é escrito em código, então aparece do jeito que você pediu. Arraste para comparar.</p>
+ <div class="cmp rv" id="mcCmp">
+  <div class="lado ger"><b>PLOMOÇAO DE NATAU</b><span>Vídeo gerado</span></div>
+  <div class="lado esc"><b>PROMOÇÃO DE NATAL</b><span>Vídeo escrito</span></div>
+  <div class="puxa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Comparar vídeo gerado com vídeo escrito">
  </div>
-</div>
-
-<!-- HERO POUSADO -->
-<section class="hero"><div class="wrap">
- <div class="kick rv">Workshop ao vivo · quinta, 26 de novembro · 20h</div>
- <h1 class="rv" data-perfil="abertura">Você já testou tudo de vídeo com IA. Conheça o motion que a IA não gera: <em>ela escreve.</em></h1>
- <h1 class="rv" data-perfil="conscienciosidade">3 takes, 1 molde, <em>30 criativos.</em> Sua produção de motion com o Claude, sem editor.</h1>
- <h1 class="rv" data-perfil="neuroticismo">Você só escreve em português. <em>O Claude faz o resto.</em></h1>
- <p class="hsub rv">Crie vídeos motion para os seus anúncios descrevendo a cena em português. O Claude escreve cada quadro com a sua marca. Sem After Effects. Aprenda o Método 3 Takes ao vivo com a Magda, designer há mais de 15 anos e fundadora da Ueda Agency.</p>
- <div class="rv"><a href="#lotes" class="btn"><span data-perfil="abertura">Quero ver isso ao vivo</span><span data-perfil="conscienciosidade">Quero o processo completo</span><span data-perfil="neuroticismo">Quero aprender com segurança</span> · <span class="mcPreco">R$ 37</span></a></div>
- <div class="gbox rv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FD6725" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-  <span data-perfil="abertura">Garantia de Descoberta: se em 7 dias você achar que não aprendeu um jeito novo de fazer vídeo, devolvemos 100%.</span>
-  <span data-perfil="conscienciosidade">Garantia de Resultado: se você não sair com o primeiro vídeo pronto, fazemos junto no grupo até ele rodar, ou devolvemos em 7 dias.</span>
-  <span data-perfil="neuroticismo">Garantia Dupla: suporte no grupo até o seu primeiro vídeo rodar e 7 dias para pedir tudo de volta.</span>
- </div>
- <div class="seals rv"><span class="seal">Ao vivo · 3 horas</span><span class="seal">Replay 72h</span><span class="seal">Garantia 7 dias</span><span class="seal">Em português</span><span class="seal">Windows e Mac</span></div>
 </div></section>
 
-<!-- DESTAQUE: POUCOS CLIQUES + REFERÊNCIAS -->
-<section class="clk" id="cliques"><div class="wrap">
- <div class="kick rv">O que você vai conseguir fazer</div>
- <h2 class="big rv">Crie vídeos motion dinâmicos com <em>apenas alguns cliques.</em></h2>
- <p class="lead rv">Você não começa do zero. Mande uma imagem de referência, um print da sua marca ou um vídeo profissional que você admira, e o Claude recria aquele estilo com o seu texto, as suas cores e o seu logo.</p>
- <div class="clk-grid">
-  <div class="clk-steps" id="mcClkSteps">
-   <div class="clk-st rv on"><div class="ic">01</div><div><h4>Descreva o que você quer</h4><p>Em português, do seu jeito: "anúncio de 15 segundos, fundo laranja, o preço caindo".</p></div></div>
-   <div class="clk-st rv"><div class="ic">02</div><div><h4>Envie suas referências</h4><p>Imagens, prints de anúncios que você gosta e a identidade da sua marca. Elas viram o guia visual do vídeo.</p></div></div>
-   <div class="clk-st rv"><div class="ic">03</div><div><h4>Recrie vídeos profissionais</h4><p>Viu um motion de agência e pensou "queria um assim"? Use como referência e recrie o estilo com a sua marca.</p></div></div>
-   <div class="clk-st rv"><div class="ic">04</div><div><h4>Gere as versões</h4><p>Com mais um pedido saem os formatos de Reels, feed e YouTube, prontos para subir.</p></div></div>
+<!-- O QUE VOCÊ RECEBE -->
+<section id="dentro" data-sec="programa"><div class="wrap">
+ <h2 class="rv">O que você <em>recebe</em></h2>
+ <div class="curso">
+  <div class="rv">
+   <p class="t">Curso Vídeo Motion&nbsp;com&nbsp;IA</p>
+   <p>São 16 aulas curtas, 73 minutos no total. Você instala, salva a sua marca, faz o pedido, ajusta e confere antes de postar.</p>
+   <p>Tem uma aula só sobre como vender esses vídeos para empresas perto de você.</p>
   </div>
-  <div class="clk-demo rv" aria-hidden="true">
-   <div class="ref r1"><div class="im" style="background:radial-gradient(120% 90% at 30% 20%,#FFD23F,#0E2A22 75%)"></div><span>referencia-produto.jpg</span></div>
-   <div class="ref r2"><div class="im" style="background:linear-gradient(135deg,#FD6725,#5B3DF5)"></div><span>cores-da-marca.png</span></div>
-   <div class="ref r3"><div class="im" style="background:radial-gradient(100% 80% at 70% 30%,#2BC48A,#121017 80%)"></div><span>video-que-gostei.mp4</span></div>
-   <div class="clk-flow"></div>
-   <div class="clk-phone"><video poster="assets/mc-video-2.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-2.webm" type="video/webm"><source src="assets/mc-video-2.mp4" type="video/mp4"></video></div>
-   <div class="clk-click"><b class="g">referências ✓</b><b>gerar vídeo</b></div>
+  <div class="rv">
+   <details class="mod"><summary>Começando <small>2 aulas</small></summary><ul><li>O que é vídeo motion <span>2:23</span></li><li>Antes de começar: requisitos <span>2:04</span></li></ul></details>
+   <details class="mod"><summary>Instalação <small>4 aulas</small></summary><ul><li>Instalando o Claude e criando sua pasta <span>4:40</span></li><li>Instalando o HyperFrames e o Remotion <span>6:22</span></li><li>Como gastar menos do seu plano <span>1:43</span></li><li>A regra de animação e o primeiro teste <span>2:28</span></li></ul></details>
+   <details class="mod" open><summary>Criando o vídeo <small>5 aulas</small></summary><ul><li>Tema e referência: onde achar e baixar <span>2:41</span></li><li>Salve sua marca uma vez só <span>3:53</span></li><li>Pedindo o vídeo e gerando imagens com IA <span>7:37</span></li><li>Usando um vídeo de referência <span>7:05</span></li><li>Bônus: como vender esse vídeo <span>3:37</span></li></ul></details>
+   <details class="mod"><summary>Ajustes e entrega <small>2 aulas</small></summary><ul><li>Trilha sonora e efeitos <span>7:01</span></li><li>Checklist antes de subir o anúncio <span>1:42</span></li></ul></details>
+   <details class="mod"><summary>Outro nicho do zero <small>3 aulas</small></summary><ul><li>O roteiro <span>8:40</span></li><li>Refinando cena por cena <span>7:38</span></li><li>Seu banco de modelos <span>3:16</span></li></ul></details>
+  </div>
+ </div>
+ <div class="dupla">
+  <div class="item rv">
+   <div class="leque" aria-hidden="true"><img src="assets/c/guia-3.webp" alt="" width="420" height="594" loading="lazy" decoding="async"><img src="assets/c/guia-2.webp" alt="" width="420" height="594" loading="lazy" decoding="async"><img src="assets/c/guia-1.webp" alt="" width="420" height="594" loading="lazy" decoding="async"></div>
+   <p class="t">Guia Motion Code</p>
+   <p>Um PDF ilustrado mostra onde clicar para deixar o Claude pronto. Junto vão 18 módulos para consultar: gancho, movimento, legenda, som, capa e pedidos para copiar.</p>
+  </div>
+  <div class="item rv">
+   <div class="ped"><div class="cab"><i></i>Um dos pedidos prontos</div><p>Faz um vídeo de motion sem locução, de 15 segundos, anunciando <mark>a sua oferta</mark>. Cenas cortadas no ritmo.</p></div>
+   <p class="t">Bônus: skill do primeiro&nbsp;vídeo</p>
+   <p>Você instala no Claude uma vez só. Depois ela monta a animação, acerta o som, faz a capa e confere o vídeo antes de te entregar.</p>
   </div>
  </div>
 </div></section>
 
-<!-- PORTFÓLIO: VÍDEOS REAIS FEITOS COM O MÉTODO -->
-<section class="pf" id="portfolio"><div class="wrap">
- <div class="pf-head">
-  <div>
-   <div class="kick rv">Para cada negócio</div>
-   <h3 class="t rv">Um vídeo para cada tipo de negócio.</h3>
-   <p class="lead rv">O mesmo processo, com a cara de cada cliente. Toque num nicho para ver o vídeo e em "tela cheia" para ouvir com som.</p>
-  </div>
-  <div class="pf-nav rv"><button type="button" data-d="-1" aria-label="Vídeo anterior">←</button><button type="button" data-d="1" aria-label="Próximo vídeo">→</button></div>
- </div>
- <div class="pf-tabs rv" id="mcPfTabs" role="tablist" aria-label="Escolha um nicho">
-  <button type="button" role="tab" data-n="restaurante" class="on" aria-selected="true">Restaurante</button>
-  <button type="button" role="tab" data-n="clinica" aria-selected="false">Clínica e estética</button>
-  <button type="button" role="tab" data-n="academia" aria-selected="false">Academia</button>
-  <button type="button" role="tab" data-n="loja" aria-selected="false">Loja</button>
-  <button type="button" role="tab" data-n="infoproduto" aria-selected="false">Infoproduto e eventos</button>
-  <button type="button" role="tab" data-n="agencia" aria-selected="false">Agência</button>
- </div>
- <div class="pf-track" id="mcPfTrack">
-  <!--
-    PARA ADICIONAR UM VÍDEO: copie um bloco <article class="pf-it"> abaixo,
-    coloque o arquivo em assets/ (ex.: pf-nome.mp4 e pf-nome.jpg), troque título, tags e texto
-    e, se for um nicho novo, crie a aba correspondente em #mcPfTabs com o mesmo data-n.
-  -->
-  <article class="pf-it rv" data-nicho="restaurante">
-   <div class="pf-ph"><video poster="assets/nicho-restaurante.jpg" muted loop playsinline preload="none"><source src="assets/nicho-restaurante.mp4" type="video/mp4"></video>
-    <button class="pf-full" type="button">⤢ tela cheia</button>
-    <button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div>
-   <div class="pf-meta"><div class="tg"><span>Restaurante</span><span>9:16</span><span>Cupom de delivery</span></div>
-    <h4>Burger do Bairro · cupom de delivery</h4>
-    <p>O pedido: "cupom de 15% para o delivery, o código sendo digitado, confete e um botão de pedir agora".</p></div>
-  </article>
-  <article class="pf-it rv" data-nicho="clinica">
-   <div class="pf-ph"><video poster="assets/nicho-clinica.jpg" muted loop playsinline preload="none"><source src="assets/nicho-clinica.mp4" type="video/mp4"></video>
-    <button class="pf-full" type="button">⤢ tela cheia</button>
-    <button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div>
-   <div class="pf-meta"><div class="tg"><span>Clínica e estética</span><span>9:16</span><span>Agenda aberta</span></div>
-    <h4>Clínica Lírio · agenda aberta</h4>
-    <p>O pedido: "carimbo de agenda aberta, três serviços com preço e um botão para chamar no WhatsApp".</p></div>
-  </article>
-  <article class="pf-it rv" data-nicho="academia">
-   <div class="pf-ph"><video poster="assets/nicho-academia.jpg" muted loop playsinline preload="none"><source src="assets/nicho-academia.mp4" type="video/mp4"></video>
-    <button class="pf-full" type="button">⤢ tela cheia</button>
-    <button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div>
-   <div class="pf-meta"><div class="tg"><span>Academia</span><span>9:16</span><span>Texto cinético</span></div>
-    <h4>Força Total · chamada para treinar</h4>
-    <p>O pedido: "frases batendo na tela, uma de cada vez, e o convite para a primeira aula no final".</p></div>
-  </article>
-  <article class="pf-it rv" data-nicho="loja">
-   <div class="pf-ph"><video poster="assets/pf-tenis.jpg" muted loop playsinline preload="none"><source src="assets/pf-tenis.mp4" type="video/mp4"></video>
-    <button class="pf-full" type="button">⤢ tela cheia</button>
-    <button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div>
-   <div class="pf-meta"><div class="tg"><span>Loja</span><span>9:16</span><span>Anúncio de produto</span></div>
-    <h4>Anúncio de tênis · 5 vantagens</h4>
-    <p>Produto em destaque, texto cinético com brilho, contador de cenas e uma vantagem por tela: conforto, leveza, durabilidade e ajuste.</p></div>
-  </article>
-  <article class="pf-it rv" data-nicho="infoproduto">
-   <div class="pf-ph"><video poster="assets/pf-cada.jpg" muted loop playsinline preload="none"><source src="assets/pf-cada.mp4" type="video/mp4"></video>
-    <button class="pf-full" type="button">⤢ tela cheia</button>
-    <button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div>
-   <div class="pf-meta"><div class="tg"><span>Infoproduto e eventos</span><span>9:16</span><span>Convite de evento</span></div>
-    <h4>CADA · Câmbio Automático das Américas</h4>
-    <p>Convite para workshop técnico: personagem recortado, texto cinético, lista de tópicos e vinheta da marca no fim.</p></div>
-  </article>
-  <article class="pf-it rv" data-nicho="agencia">
-   <div class="pf-ph"><video poster="assets/pf-ueda-reels.jpg" muted loop playsinline preload="none"><source src="assets/pf-ueda-reels.mp4" type="video/mp4"></video>
-    <button class="pf-full" type="button">⤢ tela cheia</button>
-    <button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div>
-   <div class="pf-meta"><div class="tg"><span>Agência</span><span>9:16</span><span>Captação de clientes</span></div>
-    <h4>Ueda Agency · Reels de captação</h4>
-    <p>Feed simulado, mira, contador, números subindo e o antes e depois da edição, tudo com a identidade da agência.</p></div>
-  </article>
- </div>
- <p class="pf-nota rv">Burger do Bairro, Clínica Lírio e Força Total são marcas fictícias, criadas para os exemplos.</p>
-</div></section>
-<div id="mcPf" role="dialog" aria-modal="true" aria-label="Vídeo do portfólio"><button type="button" aria-label="Fechar">×</button><video controls playsinline></video></div>
-
-<!-- GALERIA: VÍDEOS FEITOS COM O MÉTODO -->
-<section class="blk" id="feitos"><div class="wrap">
- <div class="kick rv">Feito com Motion Code</div>
- <h3 class="t rv">Nenhum desses vídeos foi editado. Todos foram escritos.</h3>
- <p class="lead rv">Cada vídeo abaixo foi criado com o Método 3 Takes: uma descrição em português, o Claude escrevendo as cenas em código e o render no final. Até a trilha sonora foi gerada em código. Toque em "ouvir com som".</p>
- <div class="gal">
-  <div class="vcard rv" data-par=".04"><div class="vwrap"><video poster="assets/mc-video-1.jpg" muted loop playsinline preload="metadata"><source src="assets/mc-video-1.webm" type="video/webm"><source src="assets/mc-video-1.mp4" type="video/mp4"></video><button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div><div class="vmeta"><div class="t">Abertura de marca · 9:16</div><p><b>O pedido:</b> "o prompt sendo digitado, 'você descreve' batendo na tela, código passando, nove versões e a logo no fim."</p></div></div>
-  <div class="vcard rv" data-par="-.03"><div class="vwrap"><video poster="assets/mc-video-2.jpg" muted loop playsinline preload="metadata"><source src="assets/mc-video-2.webm" type="video/webm"><source src="assets/mc-video-2.mp4" type="video/mp4"></video><button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div><div class="vmeta"><div class="t">Anúncio de loja · 9:16</div><p><b>O pedido:</b> "Semana do Cliente, produto entrando girando, preço caindo de 189 para 129, selo de 30% e faixa de frete grátis."</p></div></div>
-  <div class="gcol">
-   <div class="vcard rv" data-par=".05"><div class="vwrap"><video poster="assets/mc-video-3.jpg" muted loop playsinline preload="metadata"><source src="assets/mc-video-3.webm" type="video/webm"><source src="assets/mc-video-3.mp4" type="video/mp4"></video><button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div><div class="vmeta"><div class="t">Infoproduto · 1:1</div><p><b>O pedido:</b> "a pergunta sendo digitada e três erros que viram acertos."</p></div></div>
-   <div class="vcard rv" data-par=".02"><div class="vwrap"><video poster="assets/mc-video-4.jpg" muted loop playsinline preload="metadata"><source src="assets/mc-video-4.webm" type="video/webm"><source src="assets/mc-video-4.mp4" type="video/mp4"></video><button class="snd" type="button" aria-label="Ativar som"><span class="bars"><i></i><i></i><i></i></span><span class="lb">Ouvir com som</span></button></div><div class="vmeta"><div class="t">Gráfico animado · 16:9</div><p><b>O pedido:</b> "vendas por mês com as barras subindo, a linha se desenhando e o crescimento contando."</p></div></div>
-  </div>
- </div>
- <div class="proof rv"><span class="seal">4 formatos</span><span class="seal">4 marcas diferentes</span><span class="seal">Trilha feita em código</span><span class="seal">Zero After Effects</span></div>
- <p class="lead rv" style="font-size:13px;margin-top:14px">As marcas "Loja Aurora" e "Café Norte" são fictícias, criadas para os exemplos.</p>
-</div></section>
-
-<!-- TRANSFORMAÇÃO -->
-<section class="blk"><div class="wrap">
- <div class="kick rv">O que muda</div>
- <h3 class="t rv">Vídeo é o que mais vende. Agora para de ser o que mais dá trabalho.</h3>
- <div class="cards">
-  <div class="cd rv"><div class="n">01</div><h4>Tempo</h4><p><span class="from">Um dia editando 30 segundos.</span><br>Um motion pronto em minutos.</p></div>
-  <div class="cd rv"><div class="n">02</div><h4>Texto</h4><p><span class="from">Letras distorcidas do vídeo IA.</span><br>Cada letra e cor exatas da sua marca.</p></div>
-  <div class="cd rv"><div class="n">03</div><h4>Volume</h4><p><span class="from">Dois criativos por mês.</span><br>Um molde que gera dezenas de versões.</p></div>
-  <div class="cd rv"><div class="n">04</div><h4>Controle</h4><p><span class="from">"Preciso pedir para alguém."</span><br>Você dirige a sua produção.</p></div>
- </div>
-</div></section>
-<!-- CALCULADORA: quanto vale saber fazer motion (dois modos) -->
-<section class="blk" id="calculadora"><div class="wrap">
- <div class="kick rv">Faça a conta</div>
- <h3 class="t rv">Quanto vale saber fazer motion?</h3>
- <p class="lead rv">Escolha o seu caso e mexa nos números. Comece pelo exemplo e troque pelos seus.</p>
+<!-- CALCULADORA -->
+<section data-sec="calculadora"><div class="wrap">
+ <h2 class="rv">Quanto vale <em>fazer motion?</em></h2>
  <div class="calc rv" id="mcCalc">
-  <div class="calc-modos" role="tablist" aria-label="Escolha o seu caso">
-   <button type="button" role="tab" data-m="cli" class="on" aria-selected="true">Vou vender para clientes</button>
-   <button type="button" role="tab" data-m="neg" aria-selected="false">Uso no meu negócio</button>
-  </div>
+  <div class="calc-modos" role="group" aria-label="Escolha o seu caso"><button type="button" data-m="cli" class="on" aria-pressed="true">Vou vender vídeos</button><button type="button" data-m="neg" aria-pressed="false">Uso no meu negócio</button></div>
   <div class="calc-corpo">
    <div class="calc-in" data-p="cli">
-    <div class="campo"><span class="rot">Clientes por mês</span><div class="qtd" role="group" aria-label="Clientes por mês"><button type="button" data-q="1">1</button><button type="button" data-q="2">2</button><button type="button" data-q="3" class="on">3</button><button type="button" data-q="5">5</button><button type="button" data-q="8">8</button></div></div>
+    <div class="campo"><span class="rot">Clientes por mês</span><div class="qtd" role="group" aria-label="Clientes por mês"><button type="button" data-q="1" class="on">1</button><button type="button" data-q="2">2</button><button type="button" data-q="3">3</button><button type="button" data-q="5">5</button><button type="button" data-q="8">8</button></div></div>
     <label class="campo"><span class="rot">Vídeos por cliente no mês <b data-v="cVid">4</b></span><input type="range" id="cVid" min="1" max="12" step="1" value="4"></label>
     <label class="campo"><span class="rot">Quanto você cobra por vídeo <b data-v="cPreco">R$ 150</b></span><input type="range" id="cPreco" min="50" max="600" step="10" value="150"></label>
    </div>
    <div class="calc-in" data-p="neg" hidden>
-    <label class="campo"><span class="rot">Vídeos que você precisa por mês <b data-v="nVid">8</b></span><input type="range" id="nVid" min="2" max="40" step="1" value="8"></label>
-    <label class="campo"><span class="rot">Quanto um editor cobra por vídeo <b data-v="nEditor">R$ 200</b></span><input type="range" id="nEditor" min="50" max="800" step="10" value="200"></label>
-    <label class="campo"><span class="rot">Horas que você levaria editando cada um <b data-v="nHoras">3 h</b></span><input type="range" id="nHoras" min="1" max="8" step="1" value="3"></label>
+    <label class="campo"><span class="rot">Vídeos que você precisa por mês <b data-v="nVid">4</b></span><input type="range" id="nVid" min="1" max="40" step="1" value="4"></label>
+    <label class="campo"><span class="rot">Quanto um editor cobra por vídeo <b data-v="nEditor">R$ 150</b></span><input type="range" id="nEditor" min="50" max="800" step="10" value="150"></label>
    </div>
    <div class="calc-out" aria-live="polite">
     <div class="k" id="cRot">Faturamento por mês</div>
-    <div class="big" id="cVal">R$ 1.800</div>
-    <div class="sub" id="cSub">3 clientes × 4 vídeos × R$ 150</div>
-    <div class="pill" id="cPill">1 cliente paga o workshop 16 vezes</div>
+    <div class="big" id="cVal">R$ 600</div>
+    <div class="sub" id="cSub">1 cliente × 4 vídeos × R$ 150</div>
+    <div class="pill" id="cPill">Um vídeo já paga o curso.</div>
    </div>
   </div>
-  <p class="aviso">Simulação com os números que você escolheu. Não é promessa de ganho: o resultado depende do seu trabalho, do seu preço e do seu mercado.</p>
+  <p class="nota">Simulação com os números que você escolheu. Não é promessa de ganho: o resultado depende do seu trabalho, do seu preço e do seu mercado.</p>
  </div>
 </div></section>
 
-<!-- FAIXA DE VÍDEOS -->
-<div class="vband" aria-hidden="true"><div class="vtrack" id="mcTrack"><div class="vt"><video poster="assets/mc-video-1.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-1.webm" type="video/webm"><source src="assets/mc-video-1.mp4" type="video/mp4"></video></div><div class="vt txt">TEXTO EXATO</div><div class="vt"><video poster="assets/mc-video-4.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-4.webm" type="video/webm"><source src="assets/mc-video-4.mp4" type="video/mp4"></video></div><div class="vt txt o">SUA MARCA</div><div class="vt"><video poster="assets/mc-video-2.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-2.webm" type="video/webm"><source src="assets/mc-video-2.mp4" type="video/mp4"></video></div><div class="vt txt">1 VIRA 9</div><div class="vt"><video poster="assets/mc-video-3.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-3.webm" type="video/webm"><source src="assets/mc-video-3.mp4" type="video/mp4"></video></div><div class="vt txt o">SEM TIMELINE</div><div class="vt"><video poster="assets/mc-video-1.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-1.webm" type="video/webm"><source src="assets/mc-video-1.mp4" type="video/mp4"></video></div><div class="vt txt">TEXTO EXATO</div><div class="vt"><video poster="assets/mc-video-4.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-4.webm" type="video/webm"><source src="assets/mc-video-4.mp4" type="video/mp4"></video></div><div class="vt txt o">SUA MARCA</div><div class="vt"><video poster="assets/mc-video-2.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-2.webm" type="video/webm"><source src="assets/mc-video-2.mp4" type="video/mp4"></video></div><div class="vt txt">1 VIRA 9</div><div class="vt"><video poster="assets/mc-video-3.jpg" muted loop playsinline preload="none"><source src="assets/mc-video-3.webm" type="video/webm"><source src="assets/mc-video-3.mp4" type="video/mp4"></video></div><div class="vt txt o">SEM TIMELINE</div></div></div>
-
-<!-- COMPARADOR INTERATIVO -->
-<section class="blk"><div class="wrap">
- <div class="kick rv">A virada</div>
- <h3 class="t rv">Existem duas IAs de vídeo. Arraste para ver a diferença.</h3>
- <p class="lead rv">A IA que gera vídeo desenha pixels, por isso erra letras, números e o nome da sua marca. A IA que escreve vídeo monta camadas em código. O texto que você pediu é o texto que aparece.</p>
- <div class="cmp rv" id="mcCmp" aria-label="Comparação entre vídeo gerado e vídeo escrito">
-  <div class="side gen"><div class="word">PLOMOÇAO DE NATAU</div><div class="lab">VÍDEO GERADO</div></div>
-  <div class="side wri"><div class="word">PROMOÇÃO DE NATAL</div><div class="lab">VÍDEO ESCRITO</div></div>
-  <div class="handle"></div>
- </div>
- <p class="quote rv">A IA que gera vídeo erra seu texto. <b>A IA que escreve o vídeo acerta cada letra.</b></p>
-</div></section>
-
-<!-- MÉTODO -->
-<section class="blk"><div class="wrap">
- <div class="kick rv">O método</div>
- <h3 class="t rv">Método 3 Takes</h3>
- <p class="lead rv">Pense num set de filmagem. Você é a diretora. O Claude é a equipe inteira. Cada vídeo sai em três takes.</p>
- <div class="takes">
-  <div class="take rv draw"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FD6725" stroke-width="2" stroke-linecap="round"><path style="--len:120" d="M8 12h32M8 22h24M8 32h28M8 42h16"/></svg><span class="clap">TAKE 1</span><h4>Roteiro de Movimento</h4><p>Você descreve a ideia. O Claude organiza cenas, tempos e direção de arte com a sua marca.</p></div>
-  <div class="take rv draw"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FD6725" stroke-width="2" stroke-linecap="round"><path style="--len:80" d="M16 12L4 24l12 12M32 12l12 12-12 12"/></svg><span class="clap">TAKE 2</span><h4>Código de Cena</h4><p>O Claude escreve a animação. Você assiste o preview e ajusta com frases simples.</p></div>
-  <div class="take rv draw"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FD6725" stroke-width="2"><path style="--len:200" d="M6 6h14v22H6zM26 6h16v16H26zM26 28h16v14H26zM6 34h14v8H6z"/></svg><span class="clap">TAKE 3</span><h4>Render em Série</h4><p>O vídeo vira molde. Troque formato, headline e chamada e gere várias versões.</p></div>
- </div>
-</div></section>
-
-<!-- VERDADES -->
-<section class="blk"><div class="wrap">
- <div class="kick rv">Antes de começar</div>
- <h3 class="t rv">As primeiras coisas que você precisa entender</h3>
- <div class="cards">
-  <div class="cd rv"><div class="n">1</div><h4>Vídeo com IA não é uma coisa só</h4><p>Para anúncio, a IA que escreve vence a que gera.</p></div>
-  <div class="cd rv"><div class="n">2</div><h4>Você não precisa programar</h4><p>Precisa saber descrever. O código é problema do Claude.</p></div>
-  <div class="cd rv"><div class="n">3</div><h4>Motion não nasce na timeline</h4><p>Nasce num roteiro claro de cenas.</p></div>
-  <div class="cd rv"><div class="n">4</div><h4>O primeiro é o mais demorado</h4><p>Do segundo em diante, é molde.</p></div>
- </div>
-</div></section>
-
-<!-- PROGRAMA -->
-<section class="blk" id="programa"><div class="wrap">
- <div class="kick rv">Programa</div>
- <h3 class="t rv">Durante o workshop você vai fazer junto</h3>
- <div class="prog-list">
-  <div class="pl rv"><div class="i">01</div><div><h5>A virada</h5><p>Vídeo gerado x vídeo escrito. O mesmo anúncio feito dos dois jeitos, ao vivo.</p></div><div class="d">20 min</div></div>
-  <div class="pl rv"><div class="i">02</div><div><h5>Preparando o set</h5><p>Claude Code pronto, projeto base e o seu arquivo de marca com cores, fontes e logo.</p></div><div class="d">25 min</div></div>
-  <div class="pl rv"><div class="i">03</div><div><h5>Take 1 · Roteiro de Movimento</h5><p>Como descrever cenas, tempos e estilo. Modelo de roteiro de 15 segundos.</p></div><div class="d">30 min</div></div>
-  <div class="pl rv"><div class="i">04</div><div><h5>Take 2 · Código de Cena</h5><p>O Claude escreve o motion. Revisão pelo preview e ajustes por frase.</p></div><div class="d">35 min</div></div>
-  <div class="pl rv"><div class="i">05</div><div><h5>Take 3 · Render em Série</h5><p>O MP4 pronto e o vídeo transformado em molde com 3 versões.</p></div><div class="d">30 min</div></div>
-  <div class="pl rv"><div class="i">06</div><div><h5>Do vídeo ao anúncio</h5><p>Legenda, formatos para Reels e feed, checklist antes de subir.</p></div><div class="d">15 min</div></div>
- </div>
- <p class="lead rv" style="margin-top:26px;font-size:15px">Para fazer junto: computador Windows ou Mac e um plano pago do Claude. Sem o plano, você assiste e aplica depois.</p>
-</div></section>
-
-<!-- PARA QUEM -->
-<section class="blk"><div class="wrap">
- <div class="kick rv">Para quem é</div>
- <h3 class="t rv">Faz sentido para você se</h3>
- <div class="cards">
-  <div class="cd rv"><h4>Você anuncia</h4><p>Expert ou infoprodutor que precisa de mais criativos em vídeo.</p></div>
-  <div class="cd rv"><h4>Você é social media</h4><p>E precisa entregar vídeo para clientes sem virar editor.</p></div>
-  <div class="cd rv"><h4>Você gere tráfego</h4><p>E sofre com a falta de variação de criativo.</p></div>
-  <div class="cd rv"><h4>Você é designer</h4><p>E quer acrescentar motion ao seu pacote.</p></div>
-  <div class="cd rv"><h4>Você paga o Claude</h4><p>E só usa para escrever legenda.</p></div>
- </div>
-</div></section>
-
-<!-- EXPERT -->
-<section class="blk"><div class="wrap">
- <div class="kick rv">Quem conduz</div>
- <div class="exp">
-  <div class="ph rv"><picture><source srcset="assets/magda.webp" type="image/webp"><img src="assets/magda.jpg" alt="Magda, fundadora da Ueda Agency" width="900" height="1350" loading="lazy" decoding="async"></picture></div>
-  <div class="rv">
-   <h3 class="t" style="margin-top:0">Magda</h3>
-   <p class="lead">Designer e desenvolvedora há mais de 15 anos e fundadora da Ueda Agency, onde cria identidade visual, sites e páginas de venda para lançamentos. CEO do Prof7 Sistem e criadora de produtos digitais. Nos últimos meses passou a produzir motion para clientes com o Claude, sem abrir o After Effects. O Motion Code abre esse processo inteiro.</p>
-   <div class="stats"><div><b data-to="15" data-suf="+">15+</b><span>anos de design</span></div><div><b data-to="500" data-suf="+">500+</b><span>clientes atendidos</span></div><div><b data-to="4">4</b><span>produtos digitais próprios</span></div></div>
+<!-- PREÇO -->
+<section id="entrar" data-sec="lotes"><div class="wrap">
+ <h2 class="rv">Tudo isso por <em>R$ 37</em></h2>
+ <div class="oferta rv">
+  <div>
+   <h3>Curso, guia e skill</h3>
+   <p class="v">R$ 37</p>
+   <p class="ou">Pagamento único, sem mensalidade</p>
+   <a class="btn" data-pay="curso" href="https://pay.kiwify.com.br/jDq1pxs">Quero começar agora</a>
+   <p class="pag">Cartão, PIX ou boleto pela Kiwify. Você tem 7 dias para desistir e receber o dinheiro de volta.</p>
+  </div>
+  <div>
+   <ul>
+    <li><b>Curso Vídeo Motion com IA</b>16 aulas, 73 minutos, liberadas por 1 ano</li>
+    <li><b>Guia Motion Code</b>PDF ilustrado e 18 módulos, para baixar</li>
+    <li><b>Bônus: skill do primeiro vídeo</b>Para baixar e instalar no seu Claude</li>
+   </ul>
+   <p class="req"><b>Antes de comprar:</b> você precisa de um computador com Windows ou Mac e de um plano pago do Claude, cobrado à parte.</p>
   </div>
  </div>
-</div></section>
-
-<!-- AO VIVO x GRAVADO -->
-<section class="blk" id="aovivo"><div class="wrap">
- <div class="kick rv">Por que ao vivo</div>
- <h3 class="t rv">Curso gravado você assiste. Ao vivo você faz junto.</h3>
- <p class="lead rv">Ferramenta de IA muda toda semana. Ao vivo, a Magda mostra na versão de hoje, responde na hora e você sai com o vídeo feito.</p>
- <div class="vs rv" role="table" aria-label="Comparação entre tutorial solto, curso gravado e workshop ao vivo">
-  <div class="cab c0" role="columnheader"></div><div class="cab" role="columnheader">Tutorial solto</div><div class="cab" role="columnheader">Curso gravado</div><div class="cab ao" role="columnheader">Workshop ao vivo</div>
-
-  <div class="crit" role="rowheader">Faz junto, no mesmo ritmo</div>
-  <div role="cell"><span class="ic nao" aria-label="Não">✕</span>Você pausa e tenta copiar</div>
-  <div role="cell"><span class="ic nao" aria-label="Não">✕</span>Você assiste sozinho</div>
-  <div class="ao" role="cell"><span class="ic sim" aria-label="Sim">✓</span>Passo a passo, junto com a Magda</div>
-
-  <div class="crit" role="rowheader">Tira a dúvida na hora</div>
-  <div role="cell"><span class="ic nao" aria-label="Não">✕</span>Comentário sem resposta</div>
-  <div role="cell"><span class="ic talvez" aria-label="Depende">~</span>Fica para o fórum ou o e-mail</div>
-  <div class="ao" role="cell"><span class="ic sim" aria-label="Sim">✓</span>Você pergunta e a resposta vem na hora</div>
-
-  <div class="crit" role="rowheader">Ferramentas na versão de hoje</div>
-  <div role="cell"><span class="ic talvez" aria-label="Depende">~</span>Pode estar desatualizado</div>
-  <div role="cell"><span class="ic talvez" aria-label="Depende">~</span>Gravado meses antes</div>
-  <div class="ao" role="cell"><span class="ic sim" aria-label="Sim">✓</span>Mostrado ao vivo, na versão atual</div>
-
-  <div class="crit" role="rowheader">Vê o erro e como resolver</div>
-  <div role="cell"><span class="ic nao" aria-label="Não">✕</span>Editado para parecer perfeito</div>
-  <div role="cell"><span class="ic nao" aria-label="Não">✕</span>O erro fica na edição</div>
-  <div class="ao" role="cell"><span class="ic sim" aria-label="Sim">✓</span>Sem cortes: o erro aparece e se resolve na sua frente</div>
-
-  <div class="crit" role="rowheader">Sai com o primeiro vídeo pronto</div>
-  <div role="cell"><span class="ic nao" aria-label="Não">✕</span>Se você conseguir sozinho</div>
-  <div role="cell"><span class="ic talvez" aria-label="Depende">~</span>Depende de você terminar</div>
-  <div class="ao" role="cell"><span class="ic sim" aria-label="Sim">✓</span>Feito durante a aula, com garantia</div>
-
-  <div class="crit" role="rowheader">Ajuda depois</div>
-  <div role="cell"><span class="ic nao" aria-label="Não">✕</span>Nenhuma</div>
-  <div role="cell"><span class="ic talvez" aria-label="Depende">~</span>Varia de curso para curso</div>
-  <div class="ao" role="cell"><span class="ic sim" aria-label="Sim">✓</span>Grupo até o seu vídeo rodar</div>
-
-  <div class="crit" role="rowheader">Rever depois</div>
-  <div role="cell"><span class="ic sim" aria-label="Sim">✓</span>Quando quiser</div>
-  <div role="cell"><span class="ic sim" aria-label="Sim">✓</span>Quando quiser</div>
-  <div class="ao" role="cell"><span class="ic sim" aria-label="Sim">✓</span>Replay por 72 horas ou a aula gravada</div>
- </div>
- <div class="vs-cta rv"><a href="#lotes" class="btn">Quero fazer junto com a Magda</a><p>Ao vivo · 26/11 · 20h · garantia de 7 dias</p></div>
-</div></section>
-
-<!-- LOTES -->
-<section class="blk" id="lotes"><div class="wrap">
- <div class="kick rv">Ingressos</div>
- <h3 class="t rv">Garanta sua vaga no Motion Code</h3>
- <div class="lotes">
-  <div class="lote rv" data-lote="1" data-ate="2026-11-22T23:59:00-03:00"><div class="st">LOTE 1</div><div class="pr"><small>R$</small>37</div><div class="ate">até 22/11 ou 60 vagas</div><a class="btn" data-link="lote1" href="#">Quero o lote 1</a></div>
-  <div class="lote rv" data-lote="2" data-ate="2026-11-26T20:00:00-03:00"><div class="st">LOTE 2</div><div class="pr"><small>R$</small>47</div><div class="ate">até 26/11, 20h</div><a class="btn" data-link="lote2" href="#">Quero o lote 2</a></div>
- </div>
- <div class="inc rv"><div>Workshop ao vivo de cerca de 3 horas</div><div>Replay por 72 horas</div><div>Garantia incondicional de 7 dias</div></div>
- <h4 class="kick rv" style="margin-top:40px">4 bônus inclusos no ingresso</h4>
- <div class="cards" style="margin-top:16px">
-  <div class="cd rv"><div class="n">BÔNUS 1</div><h4>Skill Motion Code Starter</h4><p>O arquivo de marca e as instruções para todo vídeo já sair no seu padrão.</p></div>
-  <div class="cd rv"><div class="n">BÔNUS 2</div><h4>Guia de Roteiro de Movimento</h4><p>O modelo para descrever cenas, com exemplos de anúncio.</p></div>
-  <div class="cd rv"><div class="n">BÔNUS 3</div><h4>Checklist de criativo</h4><p>O que conferir antes de subir o vídeo no gerenciador.</p></div>
-  <div class="cd rv"><div class="n">BÔNUS 4</div><h4>Grupo de preparação</h4><p>Instalação passo a passo antes do evento, para chegar com tudo pronto.</p></div>
+ <ol class="passos">
+  <li class="rv"><h3>Pague na Kiwify</h3><p>No PIX e no cartão, a liberação sai assim que o pagamento é aprovado.</p></li>
+  <li class="rv"><h3>Crie a sua senha</h3><p>Use o mesmo e-mail e o mesmo CPF da compra.</p></li>
+  <li class="rv"><h3>Abra a primeira aula</h3><p>Ela tem pouco mais de 2 minutos e já mostra o caminho inteiro.</p></li>
+ </ol>
+ <div class="mais rv">
+  <div><h3>Quer ir além do primeiro vídeo?</h3><p>A Comunidade Ueda tem este curso, aulas ao vivo, 12 moldes de anúncio, 30 estilos, 53 prompts, guias e ferramentas. São R$ 350 por 1 ano.</p></div>
+  <a class="btn claro" href="https://www.uedaagency.com.br/comunidade">Conhecer a Comunidade</a>
  </div>
 </div></section>
 
-<!-- FAQ -->
-<section class="blk"><div class="wrap">
- <div class="kick rv">Dúvidas</div>
- <h3 class="t rv">Perguntas frequentes</h3>
- <details class="rv"><summary>Preciso saber programar?</summary><p>Não. Você escreve em português. O Claude escreve o código e você revisa vendo o vídeo.</p></details>
- <details class="rv"><summary>Preciso pagar o Claude?</summary><p>Para usar o Claude Code, sim, um plano pago. Você pode assistir ao workshop sem ele e assinar depois.</p></details>
- <details class="rv"><summary>Funciona no Windows?</summary><p>Sim, Windows e Mac. O passo de instalação vai no grupo antes do evento.</p></details>
- <details class="rv"><summary>Vou sair com um vídeo pronto?</summary><p>Esse é o objetivo: fazer junto o primeiro motion de anúncio durante o workshop.</p></details>
- <details class="rv"><summary>E se eu não puder assistir ao vivo?</summary><p>O replay fica disponível por 72 horas.</p></details>
- <details class="rv"><summary>É diferente de usar Kling, Veo ou Sora?</summary><p>Sim. Essas ferramentas geram vídeo realista. Aqui você cria motion gráfico com texto e marca exatos, feito para anúncio.</p></details>
- <details class="rv"><summary>Já existem skills grátis de vídeo para o Claude. Por que fazer o workshop?</summary><p>A skill é a câmera. O que faz o vídeo parecer de agência é a direção: roteiro, ritmo, marca e o que cortar. É isso que você aprende ao vivo, aplicado ao seu anúncio.</p></details>
- <details class="rv"><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia para pedir o dinheiro de volta, sem perguntas.</p></details>
+<!-- DÚVIDAS -->
+<section data-sec="duvidas"><div class="wrap duv">
+ <div><h2 class="rv">Ficou alguma <em>dúvida?</em></h2><p class="lead rv">Aqui estão as respostas que ajudam a decidir antes de comprar.</p></div>
+ <div class="rv">
+  <details><summary>Preciso saber programar ou editar?</summary><p>Não. Você escreve em português, o Claude escreve o código e você revisa assistindo ao vídeo.</p></details>
+  <details><summary>Preciso pagar o Claude?</summary><p>Sim. Para criar os vídeos você precisa de um plano pago do Claude, cobrado à parte. Uma das aulas mostra como gastar menos dele.</p></details>
+  <details><summary>Funciona no meu computador?</summary><p>Sim, no Windows e no Mac. No celular você assiste às aulas, mas os vídeos são criados no computador.</p></details>
+  <details><summary>É diferente do Kling, do Veo ou do Sora?</summary><p>Sim. Eles geram vídeo realista. Aqui você cria motion, com texto e marca exatos, feito para anúncio e Reels. Dá para usar os dois juntos, como no vídeo do hambúrguer.</p></details>
+  <details><summary>Quando recebo o acesso?</summary><p>Assim que o pagamento é aprovado. No boleto, pode levar alguns dias úteis até o banco confirmar.</p></details>
+  <details><summary>Por quanto tempo tenho acesso?</summary><p>As aulas ficam liberadas por 1 ano. O guia e a skill você baixa e guarda para sempre.</p></details>
+  <details><summary>Vai ter turma ao vivo?</summary><p>Não tem turma marcada. O curso é gravado e você começa hoje, no seu horário. As aulas ao vivo fazem parte da <a href="https://www.uedaagency.com.br/comunidade">Comunidade Ueda</a>.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias a partir da compra para pedir o dinheiro de volta. O pedido é feito direto na Kiwify.</p></details>
+ </div>
 </div></section>
 
-<section class="final"><div class="wrap">
- <div class="kick rv">Quinta, 26 de novembro, 20h</div>
- <h3 class="t rv">Você descreve. O Claude escreve. O motion sai com a sua marca.</h3>
- <div class="rv"><a href="#lotes" class="btn">Garantir minha vaga no Motion Code</a></div>
+<!-- FECHAMENTO -->
+<section class="final" data-sec="final"><div class="wrap">
+ <div class="tx"><h2 class="rv">Seu primeiro vídeo <em>começa aqui</em></h2>
+  <div class="rv"><a class="btn" data-pay="curso" href="https://pay.kiwify.com.br/jDq1pxs">Quero o curso por R$ 37</a><p class="preco">Curso, guia e skill com acesso na hora</p></div></div>
+ <img src="assets/personagem.webp" alt="" loading="lazy" decoding="async">
 </div></section>
 
-<footer><div class="wrap">Motion Code é um workshop da Ueda Agency · uedaagency.com.br · Claude é uma marca da Anthropic. Este workshop não é afiliado à Anthropic.</div></footer>
+<footer><div class="wrap"><span>Motion Code é da Ueda Agency · uedaagency.com.br</span><span>Claude é uma marca da Anthropic. Esta página não é afiliada à Anthropic.</span><a href="https://www.uedaagency.com.br/membros/entrar">Já sou membro</a></div></footer>
 </main>
-<div class="sticky" id="mcSticky"><span><span class="mcFecha">Motion Code · 26/11</span> · <b class="mcPreco">R$ 37</b></span><a href="#lotes" class="btn sm">Garantir vaga</a></div>
+<div class="sticky" id="mcSticky"><p><b>R$ 37</b>curso, guia e skill</p><a class="btn sm" data-pay="curso" href="https://pay.kiwify.com.br/jDq1pxs">Quero o curso</a></div>
+<div id="mcPf" role="dialog" aria-modal="true" aria-label="Vídeo em tela cheia"><button class="x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><video controls playsinline></video><a class="btn" href="#entrar">Quero aprender a fazer</a></div>
 </div>
 
 <script>
-(function(){
-var root=document.getElementById('mc');
-var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* perfil por link: ?perfil=abertura | conscienciosidade | neuroticismo */
-try{var pf=new URLSearchParams(location.search).get('perfil');if(['abertura','conscienciosidade','neuroticismo'].indexOf(pf)>-1)root.setAttribute('data-p',pf);}catch(e){}
-
-/* lotes por data */
-var now=Date.now(),ativo=null;
-document.querySelectorAll('#mc .lote').forEach(function(l){
-  var fim=new Date(l.dataset.ate).getTime(),a=l.querySelector('a'),k=a.dataset.link;
-  a.href='#lotes';
-  if(now>fim){l.classList.add('off');a.textContent='Encerrado';a.removeAttribute('href');a.setAttribute('aria-disabled','true');}
-  else if(!ativo){ativo=l;l.classList.add('on');l.querySelector('.st').textContent='LOTE '+l.dataset.lote+' · ABERTO';a.href='/pagamento';}
-  else{l.classList.add('next');a.textContent='Em breve';a.removeAttribute('href');a.setAttribute('aria-disabled','true');}
-});
-/* contagem real até o fim do lote aberto (data do próprio lote) */
-if(ativo){var fimLote=new Date(ativo.dataset.ate).getTime(),nLote=ativo.dataset.lote;
-  var fecha=function(){var ms=fimLote-Date.now();if(ms<=0){location.reload();return}var m=Math.floor(ms/6e4),h=Math.floor(m/60),d=Math.floor(h/24),txt;
-    if(d>=1)txt=d+(d>1?' dias':' dia')+(h%24?' e '+(h%24)+'h':'');else if(h>=1)txt=h+'h '+String(m%60).padStart(2,'0')+'min';else txt=m+' min';
-    document.querySelectorAll('#mc .mcFecha').forEach(function(e){e.textContent='Lote '+nLote+' fecha em '+txt})};
-  fecha();setInterval(fecha,30000)}
-if(ativo){var p='R$ '+ativo.querySelector('.pr').textContent.replace('R$','').trim();document.querySelectorAll('#mc .mcPreco').forEach(function(e){e.textContent=p});
-  /* com lote aberto, todo botão de compra vai direto para a página de pagamento */
-  document.querySelectorAll('#mc a[href="#lotes"]').forEach(function(a){a.href='/pagamento'})}
-
-/* revelar ao rolar */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll('#mc .rv').forEach(function(el){io.observe(el)});
-
-/* comparador */
-var cmp=document.getElementById('mcCmp'),drag=false;
-function setX(cx){var r=cmp.getBoundingClientRect();var x=Math.min(100,Math.max(0,(cx-r.left)/r.width*100));cmp.style.setProperty('--x',x+'%')}
-cmp.addEventListener('pointerdown',function(e){drag=true;setX(e.clientX)});
-window.addEventListener('pointermove',function(e){if(drag)setX(e.clientX)});
-window.addEventListener('pointerup',function(){drag=false});
-cmp.addEventListener('mousemove',function(e){if(e.pointerType!=='touch')setX(e.clientX)});
-
-/* ===== PALCO DO SCROLL ===== */
-var PROMPT='Crie um vídeo vertical de 15s para anúncio. Fundo laranja da marca, o título "Motion Code" entra letra por letra, uma barra se desenha embaixo e o botão aparece no fim.';
-var CODE=['<i>import</i> {useCurrentFrame, spring} <i>from</i> <s>"remotion"</s>;','<i>import</i> marca <i>from</i> <s>"./MARCA"</s>;','','<i>export const</i> <u>Anuncio</u> = () => {','  <i>const</i> f = useCurrentFrame();','  <i>const</i> titulo = <s>"Motion Code"</s>;','  <i>const</i> barra = spring({frame: f - 40});','  <i>return</i> (','    &lt;Fundo cor={marca.laranja}&gt;','      {titulo.split(<s>""</s>).map((l, i) =>','        &lt;Letra atraso={i * 3}&gt;{l}&lt;/Letra&gt;)}','      &lt;Barra largura={barra} /&gt;','      &lt;Botao entra={f &gt; 90}&gt;26/11&lt;/Botao&gt;','    &lt;/Fundo&gt;',');','};','','<s>// render: 1080x1920 · 30fps · 450 frames</s>'];
-var codeEl=document.getElementById('mcCode');
-CODE.forEach(function(c){var d=document.createElement('div');d.innerHTML=c||'&nbsp;';codeEl.appendChild(d)});
-var codeLines=codeEl.children;
-var titleEl=document.getElementById('mcTitle');
-'Motion Code'.split('').forEach(function(ch){var s=document.createElement('span');s.textContent=ch===' '?' ':ch;titleEl.appendChild(s)});
-var letters=titleEl.children;
-var V=[['p','#FD6725','Motion Code'],['q','#7B61FF','Sem editor'],['l','#2BC48A','3 takes'],['q','#FD6725','Texto exato'],['p','#C2410C','Sua marca'],['l','#7B61FF','26/11 ao vivo'],['l','#FD6725','1 vira 9'],['p','#2BC48A','Sem After Effects'],['q','#B45AF5','Motion Code']];
-var grid=document.getElementById('mcGrid');
-V.forEach(function(v,i){var m=document.createElement('div');m.className='mini '+v[0];m.style.background='radial-gradient(120% 80% at 50% 0%,'+v[1]+',#1a1020 85%)';m.innerHTML='<b>'+v[2]+'</b><em>'+({p:'9:16',q:'1:1',l:'16:9'})[v[0]]+'</em>';grid.appendChild(m)});
-var minis=grid.children;
-var mascot=document.getElementById('mcMascot'),mglow=document.getElementById('mcGlow'),stage=document.getElementById('mcStage'),typed=document.getElementById('mcTyped'),prompt=document.getElementById('mcPrompt'),frame=document.getElementById('mcFrame'),bar=document.getElementById('mcBar'),sub=document.getElementById('mcSub'),cta=document.getElementById('mcCta'),badge=document.getElementById('mcBadge'),ring=document.getElementById('mcRing'),hint=document.getElementById('mcHint'),caps=document.getElementById('mcCaps').children,progEl=document.getElementById('mcProg'),sticky=document.getElementById('mcSticky');
-function cl(v){return v<0?0:v>1?1:v}
-function seg(p,a,b){return cl((p-a)/(b-a))}
-function ease(t){return 1-Math.pow(1-t,3)}
-var target=0,shown=-1,lastCap=-1,lastTyped=-1,lastLines=-1;
-function measure(){var r=stage.getBoundingClientRect();var tot=stage.offsetHeight-innerHeight;target=reduce?1:cl(-r.top/tot);
-  var d=document.documentElement;progEl.style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%';
-  sticky.classList.toggle('show',r.bottom<innerHeight*.4)}
-function render(P){
-  var mob=innerWidth<=820,H=.26,p=seg(P,H,1);
-  /* take 1: digitar (0 a .22) */
-  var tp=seg(p,0,.2),n=Math.round(PROMPT.length*(.32+.68*tp));
-  if(n!==lastTyped){typed.textContent=PROMPT.slice(0,n);lastTyped=n}
-  var pOut=seg(p,.22,.3);
-  prompt.style.opacity=1-pOut;prompt.style.transform='translateY('+(-30*pOut)+'px)';
-  /* take 2: código (.24 a .5) */
-  var cIn=seg(p,.24,.3),cOut=seg(p,.5,.58);
-  codeEl.style.opacity=cIn*(1-cOut);codeEl.style.transform='translateX('+(-20*cOut)+'px)';
-  var ln=Math.floor(codeLines.length*seg(p,.27,.47));
-  if(ln!==lastLines){for(var i=0;i<codeLines.length;i++)codeLines[i].classList.toggle('on',i<ln);lastLines=ln}
-  /* frame: aparece em .3, centraliza .5-.58 */
-  var fIn=ease(seg(p,.28,.36)),fC=ease(seg(p,.5,.6)),gOut=ease(seg(p,.74,.84));
-  var rig=frame.parentNode.getBoundingClientRect();
-  var shiftX=-(rig.width/2-frame.offsetWidth/2)*fC;
-  frame.style.opacity=fIn*(1-gOut);
-  frame.style.transform='translate('+shiftX+'px,-50%) scale('+((.9+.1*fIn)*(1+.08*fC)*(1-.4*gOut))+') rotate('+(-4*(1-fIn))+'deg)';
-  /* animação dentro do frame (.32 a .7) */
-  var a=seg(p,.34,.62);
-  for(var j=0;j<letters.length;j++){var t=ease(seg(a,j*.05,j*.05+.3));letters[j].style.opacity=t;letters[j].style.transform='translateY('+(30*(1-t))+'px) rotate('+(12*(1-t))+'deg)'}
-  bar.style.width=(ease(seg(a,.55,.8))*60)+'%';
-  sub.style.opacity=ease(seg(a,.65,.85));cta.style.opacity=ease(seg(a,.82,1));cta.style.transform='translateY('+(16*(1-ease(seg(a,.82,1))))+'px)';
-  badge.style.opacity=ease(seg(a,0,.2));ring.style.transform='rotate('+(p*120)+'deg) scale('+(1+.2*a)+')';
-  /* take 3: grade (.74 a .95) */
-  for(var k=0;k<minis.length;k++){var t2=ease(seg(p,.76+k*.018,.86+k*.018));minis[k].style.opacity=t2;minis[k].style.transform='scale('+(.6+.4*t2)+')'}
-  /* legendas */
-  var c=P<H*.5?0:P<H?1:p<.24?2:p<.48?3:p<.74?4:5;
-  if(c!==lastCap){for(var q=0;q<caps.length;q++)caps[q].classList.toggle('on',q===c);lastCap=c}
-  hint.style.opacity=1-seg(P,0,.04);
-  var mo=seg(p,.12,.26);mascot.style.opacity=1-mo;mascot.style.transform='translateX(-50%) translateY('+(-40*mo)+'px) scale('+(1-.12*mo)+')';mglow.style.opacity=1-mo;mascot.style.visibility=mo>=1?'hidden':'visible';
-}
-function loop(){
-  if(shown<0)shown=target;
-  var d=target-shown;
-  if(Math.abs(d)>.0005){shown+=d*.14}render(shown);
-  requestAnimationFrame(loop);
-}
-addEventListener('scroll',measure,{passive:true});addEventListener('resize',function(){measure();render(shown)});
-measure();render(target);shown=target;loop();
-
-/* ===== EFEITOS ===== */
-var fine=matchMedia('(pointer:fine)').matches;
-/* títulos que decodificam */
-var GLY='!<>-_\\/[]{}=+*^?#01';
-function decode(el){var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())nodes.push({n:w.currentNode,t:w.currentNode.nodeValue});
-  var t0=null,D=950;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/D),tot=0;nodes.forEach(function(o){var out='';for(var i=0;i<o.t.length;i++){var ch=o.t[i],k=(tot+i)/120;
-    if(ch===' '||ch==='\u00a0'||p>=k+.35)out+=ch;else if(p>k)out+=GLY[(Math.random()*GLY.length)|0];else out+=ch.replace(/\S/,'\u00a0');}o.n.nodeValue=out;tot+=o.t.length});
-    if(p<1)requestAnimationFrame(f);else nodes.forEach(function(o){o.n.nodeValue=o.t})}requestAnimationFrame(f)}
-if(!reduce){var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){decode(e.target);dio.unobserve(e.target)}})},{threshold:.4});
-  document.querySelectorAll('#mc h1, #mc h3.t').forEach(function(h){if(h.offsetParent!==null||h.closest('section'))dio.observe(h)})}
-/* contadores */
-var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=null;
-  function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
-document.querySelectorAll('#mc [data-to]').forEach(function(el){if(!reduce){el.textContent='0';cio.observe(el)}});
-/* vídeos: tocam só quando aparecem; som em um por vez */
-var vids=[].slice.call(document.querySelectorAll('#mc video'));
-var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.25});
-vids.forEach(function(v){if(!reduce)vio.observe(v)});
-document.querySelectorAll('#mc .snd').forEach(function(b){b.addEventListener('click',function(){var v=b.parentNode.querySelector('video'),turnOn=v.muted;
-  document.querySelectorAll('#mc .snd').forEach(function(o){var ov=o.parentNode.querySelector('video');ov.muted=true;o.classList.remove('on');o.querySelector('.lb').textContent='Ouvir com som'});
-  if(turnOn){v.muted=false;v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});b.classList.add('on');b.querySelector('.lb').textContent='Som ligado'}})});
-/* cursor e botões magnéticos */
-if(fine&&!reduce){var cur=document.getElementById('mcCur'),mx=-500,my=-500,cx=-500,cy=-500;
-  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;cur.classList.add('on')});
-  document.addEventListener('pointerleave',function(){cur.classList.remove('on')});
-  (function cf(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(cf)})();
-  document.querySelectorAll('#mc .btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});
-    b.addEventListener('pointerleave',function(){b.style.transform=''})})}
-/* profundidade: parallax e inclinação pela velocidade */
-var pars=[].slice.call(document.querySelectorAll('#mc [data-par]')),band=document.getElementById('mcTrack'),lastY=scrollY,vel=0;
-if(!reduce)(function pf(){var y=scrollY;vel+=((y-lastY)-vel)*.12;lastY=y;var sk=Math.max(-5,Math.min(5,vel*.12));
-  pars.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;var c=r.top+r.height/2-innerHeight/2;el.style.transform='translateY('+(-c*parseFloat(el.dataset.par))+'px) skewY('+(sk*.3)+'deg)'});
-  if(band)band.parentNode.style.transform='skewY('+(-sk*.5)+'deg)';requestAnimationFrame(pf)})();
-
-/* personagem: webm com transparência; Safari usa a versão com o fundo do site já aplicado */
-(function(){var v=document.getElementById('mcMascot');var ua=navigator.userAgent;var safari=/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(ua)||/iPhone|iPad|iPod/.test(ua);v.src=safari?'assets/personagem-safari.mp4':'assets/personagem.webm';if(reduce){v.removeAttribute('autoplay');v.pause()}else{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}})();
-
-/* ===== COMPRA: os botões levam para a página de pagamento (/pagamento) ===== */
-(function(){
-  function mcEv(t,x){if(window.mcEvento)window.mcEvento(t,x)}
-  /* clique em "Garantir vaga" e nos outros botões de compra: etapa do funil, uma vez por visita.
-     O InitiateCheckout do pixel dispara na própria página de pagamento, que não se perde na troca de página. */
-  var iniciou=false;
-  document.querySelectorAll('#mc a[href="/pagamento"]').forEach(function(a){a.addEventListener('click',function(){
-    if(iniciou)return;iniciou=true;mcEv('cta')})});
-})();
-
-/* destaque dos passos: acende um por vez */
-(function(){var st=[].slice.call(document.querySelectorAll('#mcClkSteps .clk-st'));if(!st.length||reduce)return;var i=0;
-  setInterval(function(){st[i].classList.remove('on');i=(i+1)%st.length;st[i].classList.add('on')},2200)})();
-
-/* portfólio: setas, tela cheia com som */
-(function(){var tr=document.getElementById('mcPfTrack');if(!tr)return;
-  document.querySelectorAll('#portfolio .pf-nav button').forEach(function(b){b.addEventListener('click',function(){var it=tr.querySelector('.pf-it');tr.scrollBy({left:(+b.dataset.d)*((it?it.offsetWidth:300)+22),behavior:'smooth'})})});
-  /* abas por nicho: levam o vídeo do nicho para o começo da faixa e acompanham a rolagem */
-  var tabs=[].slice.call(document.querySelectorAll('#mcPfTabs button')),its=[].slice.call(tr.querySelectorAll('.pf-it')),auto=0,rq=0;
-  function marca(n){tabs.forEach(function(t){var on=t.dataset.n===n;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});its.forEach(function(it){it.classList.toggle('foco',it.dataset.nicho===n)})}
-  tabs.forEach(function(t){t.addEventListener('click',function(){var it=tr.querySelector('.pf-it[data-nicho="'+t.dataset.n+'"]');if(!it)return;marca(t.dataset.n);auto=Date.now();
-    tr.scrollTo({left:it.offsetLeft-tr.offsetLeft-4,behavior:reduce?'auto':'smooth'});var row=t.parentNode;row.scrollTo({left:t.offsetLeft-row.offsetLeft-20,behavior:'smooth'})})});
-  tr.addEventListener('scroll',function(){if(rq||Date.now()-auto<800)return;rq=requestAnimationFrame(function(){rq=0;var x=tr.scrollLeft,best=null,d=1e9;
-    its.forEach(function(it){var dd=Math.abs(it.offsetLeft-tr.offsetLeft-4-x);if(dd<d){d=dd;best=it}});if(best)marca(best.dataset.nicho)})},{passive:true});
-  if(tabs.length)marca(tabs[0].dataset.n);
-  var bx=document.getElementById('mcPf'),bv=bx.querySelector('video');
-  function fecha(){bx.classList.remove('on');bv.pause();bv.removeAttribute('src');bv.load();document.body.style.overflow=''}
-  tr.querySelectorAll('.pf-full').forEach(function(b){b.addEventListener('click',function(){var v=b.parentNode.querySelector('video');
-    document.querySelectorAll('#mc video').forEach(function(o){o.muted=true});document.querySelectorAll('#mc .snd').forEach(function(o){o.classList.remove('on');o.querySelector('.lb').textContent='Ouvir com som'});
-    bv.src=v.querySelector('source').src;bv.muted=false;bv.poster=v.poster;bx.classList.add('on');document.body.style.overflow='hidden';var pr=bv.play();if(pr&&pr.catch)pr.catch(function(){})})});
-  bx.querySelector('button').addEventListener('click',fecha);
-  bx.addEventListener('click',function(e){if(e.target===bx)fecha()});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&bx.classList.contains('on'))fecha()})})();
-
-/* calculadora: dois modos, com o número contando até o resultado */
-(function(){var c=document.getElementById('mcCalc');if(!c)return;
-  var $=function(id){return document.getElementById(id)},modo='cli',qtd=3,atual=0,raf=0;
-  var loteEl=document.querySelector('#mc .lote.on .pr'),lote=loteEl?parseInt(loteEl.textContent.replace(/\D/g,''),10)||37:37;
-  var brl=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
-  var fim=0;
-  function anima(alvo){cancelAnimationFrame(raf);clearTimeout(fim);if(reduce){atual=alvo;$('cVal').textContent=brl(alvo);return}var de=atual,t0=null;
-    fim=setTimeout(function(){cancelAnimationFrame(raf);atual=alvo;$('cVal').textContent=brl(alvo)},520); /* garante o valor final mesmo com a aba em segundo plano */
-    raf=requestAnimationFrame(function p(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/450),e=1-Math.pow(1-k,3);atual=de+(alvo-de)*e;$('cVal').textContent=brl(atual);if(k<1)raf=requestAnimationFrame(p)})}
-  function conta(){
-    c.querySelectorAll('[data-v]').forEach(function(b){var v=+$(b.dataset.v).value;b.textContent=/Preco|Editor/.test(b.dataset.v)?brl(v):b.dataset.v==='nHoras'?v+' h':v});
-    if(modo==='cli'){var vid=+$('cVid').value,pr=+$('cPreco').value,porCli=vid*pr,vezes=Math.floor(porCli/lote);
-      $('cRot').textContent='Faturamento por mês';
-      $('cSub').textContent=qtd+(qtd>1?' clientes':' cliente')+' × '+vid+(vid>1?' vídeos':' vídeo')+' × '+brl(pr);
-      $('cPill').textContent=vezes>=2?'1 cliente paga o workshop '+vezes+' vezes':vezes===1?'1 cliente já paga o workshop':'Aumente o preço ou os vídeos para pagar o workshop';
-      anima(qtd*porCli)}
-    else{var nv=+$('nVid').value,ed=+$('nEditor').value,h=+$('nHoras').value;
-      $('cRot').textContent='Fica no seu caixa por mês';
-      $('cSub').textContent=nv+(nv>1?' vídeos':' vídeo')+' × '+brl(ed)+' que você deixa de pagar a um editor';
-      $('cPill').textContent='e até '+(nv*h)+' horas de edição a menos no mês';
-      anima(nv*ed)}
-  }
-  c.querySelectorAll('.calc-modos button').forEach(function(b){b.addEventListener('click',function(){modo=b.dataset.m;
-    c.querySelectorAll('.calc-modos button').forEach(function(o){var on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-selected',on)});
-    c.querySelectorAll('.calc-in').forEach(function(p){p.hidden=p.dataset.p!==modo});conta()})});
-  c.querySelectorAll('.qtd button').forEach(function(b){b.addEventListener('click',function(){qtd=+b.dataset.q;c.querySelectorAll('.qtd button').forEach(function(o){o.classList.toggle('on',o===b)});conta()})});
-  c.querySelectorAll('input[type=range]').forEach(function(i){i.addEventListener('input',conta)});
-  conta();
-})();
-})();
-</script>
-<script>
-/* quem gerou PIX e voltou sem pagar: aviso no topo com o caminho de volta ao pagamento */
-(function(){
-  var box=document.getElementById('mcRetoma'),btn=document.getElementById('mcRetomaBtn'),g=null;
-  try{g=JSON.parse(localStorage.getItem('mc-pix')||'null')}catch(e){}
-  if(!box||!g||!g.p||Date.now()-g.t>36*36e5){try{localStorage.removeItem('mc-pix')}catch(e){}return}
-  fetch('/api/entrega?p='+encodeURIComponent(g.p)).then(function(r){return r.json()}).then(function(j){
-    if(j.status!=='pendente'){try{localStorage.removeItem('mc-pix')}catch(e){}return}
-    if(g.u&&Date.now()-g.t<2*36e5)btn.href=g.u; /* até 2h volta para o mesmo PIX; depois gera um novo */
-    box.hidden=false;if(window.mcEvento)window.mcEvento('secao',{s:'retoma'});
-  }).catch(function(){});
-})();
-</script>
-<script>
-/* VSL: começa mudo em loop; o toque liga o som e volta para o início. A barra anda mais rápido no começo (o vídeo parece curto). */
-(function(){
-  var box=document.getElementById('mcVslBox'),v=document.getElementById('mcVslVid'),som=document.getElementById('mcVslSom'),bar=document.getElementById('mcVslBar');
-  if(!box||!v)return;
-  var ativo=false,marcas={};
-  function ev(n){if(marcas[n])return;marcas[n]=1;if(window.mcEvento)window.mcEvento('secao',{s:n})}
-  function tick(){var p=v.duration?Math.min(1,v.currentTime/v.duration):0;bar.style.width=(Math.pow(p,.6)*100).toFixed(2)+'%';
-    if(ativo)[25,50,75].forEach(function(k){if(p*100>=k)ev('vsl'+k)})}
-  v.addEventListener('timeupdate',tick);
-  v.addEventListener('ended',function(){if(ativo){bar.style.width='100%';ev('vsl100');box.classList.add('pausado')}else{v.currentTime=0;var r=v.play();if(r&&r.catch)r.catch(function(){})}});
-  som.addEventListener('click',function(e){e.stopPropagation();ativo=true;v.muted=false;v.currentTime=0;var r=v.play();if(r&&r.catch)r.catch(function(){});som.style.display='none';box.classList.remove('pausado');ev('vslplay')});
-  box.addEventListener('click',function(){if(!ativo)return;if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){});box.classList.remove('pausado')}else{v.pause();box.classList.add('pausado')}});
-  var r=v.play();if(r&&r.catch)r.catch(function(){});
-})();
-</script>
-<script>
-/* ===== estatísticas do painel /admin: visita, origem, seções vistas e etapas da compra ===== */
+/* ===== estatísticas do painel /admin: visita, origem, seções vistas e clique de compra ===== */
 (function(){
   function envia(o){try{var b=JSON.stringify(o);if(navigator.sendBeacon&&navigator.sendBeacon('/api/evento',b))return;fetch('/api/evento',{method:'POST',body:b,keepalive:true}).catch(function(){})}catch(e){}}
   var vid,ss={};
   try{vid=localStorage.getItem('mc-vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mc-vid',vid)}}catch(e){vid='s'+Math.random().toString(36).slice(2)}
   try{ss=JSON.parse(sessionStorage.getItem('mc-sessao')||'{}')||{}}catch(e){ss={}}
   function guarda(){try{sessionStorage.setItem('mc-sessao',JSON.stringify(ss))}catch(e){}}
-  /* origem da visita: UTM do anúncio ou site de onde veio, guardada na primeira página da sessão */
   var q=new URLSearchParams(location.search);
   if(!ss.o||/(^|&)(utm_[a-z]+|fbclid)=/.test(location.search.slice(1))){
     var ref='';
     try{ref=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''}catch(e){}
     if(ref===location.hostname)ref='';
-    ss.o={src:q.get('utm_source')||(q.get('fbclid')?'facebook':''),med:q.get('utm_medium')||'',camp:q.get('utm_campaign')||'',cont:q.get('utm_content')||'',ref:ref,fbclid:q.get('fbclid')||''};
+    ss.o={src:q.get('utm_source')||(q.get('fbclid')?'facebook':''),med:q.get('utm_medium')||'',camp:q.get('utm_campaign')||'',cont:q.get('utm_content')||'',term:q.get('utm_term')||'',ref:ref,fbclid:q.get('fbclid')||''};
     guarda();
   }
-  window.mcVid=vid;window.mcOrigem=ss.o;
+  window.mcOrigem=ss.o;
   window.mcEvento=function(t,x){var o={t:t,v:vid};for(var k in x)o[k]=x[k];envia(o)};
   /* afiliado: quem chega por /a/nome (ou ?af=nome) fica marcado por 30 dias; vale o último link clicado */
-  var afNovo=(q.get('af')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40),afGuardado=null;
-  try{afGuardado=JSON.parse(localStorage.getItem('mc-af')||'null')}catch(e){}
-  if(afNovo){afGuardado={s:afNovo,t:Date.now()};try{localStorage.setItem('mc-af',JSON.stringify(afGuardado))}catch(e){}}
-  window.mcAfiliado=afGuardado&&afGuardado.s&&Date.now()-afGuardado.t<30*864e5?afGuardado.s:'';
+  var afNovo=(q.get('af')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40),af=null;
+  try{af=JSON.parse(localStorage.getItem('mc-af')||'null')}catch(e){}
+  if(afNovo){af={s:afNovo,t:Date.now()};try{localStorage.setItem('mc-af',JSON.stringify(af))}catch(e){}}
+  window.mcAfiliado=af&&af.s&&Date.now()-af.t<30*864e5?af.s:'';
   if(afNovo&&ss.af!==afNovo){ss.af=afNovo;guarda();mcEvento('afiliado',{af:afNovo})}
-  if(!ss.v){ss.v=1;guarda();var mc=document.getElementById('mc');
-    mcEvento('visita',{src:ss.o.src,camp:ss.o.camp,cont:ss.o.cont,ref:ss.o.ref,dev:matchMedia('(max-width:820px)').matches?'celular':'computador',perfil:mc?mc.getAttribute('data-p'):''})}
-  /* seções: conta quando a seção passa pelo meio da tela, uma vez por sessão */
-  var nomes=['vsl','palco','apresentacao','cliques','portfolio','feitos','muda','calculadora','virada','metodo','comecar','programa','paraquem','conduz','aovivo','lotes','duvidas','final'];
-  var els=[document.getElementById('mcVsl'),document.getElementById('mcStage')].concat([].slice.call(document.querySelectorAll('#mc main > section:not(#mcVsl)')));
-  if(!('IntersectionObserver' in window)||els.length!==nomes.length||!els[0]||!els[1])return;
+  if(!ss.v){ss.v=1;guarda();mcEvento('visita',{src:ss.o.src,camp:ss.o.camp,cont:ss.o.cont,ref:ss.o.ref,dev:matchMedia('(max-width:900px)').matches?'celular':'computador',perfil:'curso'})}
+  if(!('IntersectionObserver' in window))return;
   ss.s=ss.s||{};
-  var io=new IntersectionObserver(function(ents){ents.forEach(function(en){if(!en.isIntersecting)return;var n=en.target.getAttribute('data-sec');io.unobserve(en.target);if(ss.s[n])return;ss.s[n]=1;guarda();mcEvento('secao',{s:n})})},{rootMargin:'-45% 0px -45% 0px'});
-  els.forEach(function(el,i){el.setAttribute('data-sec',nomes[i]);io.observe(el)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var n=e.target.dataset.sec;io.unobserve(e.target);if(ss.s[n])return;ss.s[n]=1;guarda();mcEvento('secao',{s:n})})},{rootMargin:'-45% 0px -45% 0px'});
+  document.querySelectorAll('#mc [data-sec]').forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)},todos=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,economia=!!(navigator.connection&&navigator.connection.saveData);
+function toca(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+
+/* ===== KIWIFY: cole entre as aspas o link do checkout do curso de R$ 37 (https://pay.kiwify.com.br/...).
+   Vazio = os botões só descem até o preço. Não publicar vazio. ===== */
+var KIWIFY_CURSO='https://pay.kiwify.com.br/jDq1pxs';
+var PRECO={curso:37};
+var o=window.mcOrigem||{},clicou=false;
+todos('#mc a[data-pay]').forEach(function(a){
+  if(KIWIFY_CURSO){
+    var u=new URL(KIWIFY_CURSO),p={utm_source:o.src||o.ref||'direto',utm_medium:o.med,utm_campaign:o.camp,utm_content:o.cont,utm_term:o.term,src:'workshopcode',sck:window.mcAfiliado||''};
+    for(var k in p)if(p[k])u.searchParams.set(k,p[k]);
+    a.href=u.href;
+  }
+  a.addEventListener('click',function(){
+    if(KIWIFY_CURSO&&window.fbq)fbq('track','InitiateCheckout',{value:PRECO.curso,currency:'BRL',content_name:'Curso Vídeo Motion com IA'});
+    if(!clicou){clicou=true;if(window.mcEvento)mcEvento('cta')}});
+});
+
+/* entradas ao rolar */
+var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
+todos('#mc .rv').forEach(function(el){ro.observe(el)});
+
+/* trechos: tocam só quando aparecem; em economia de dados ou menos movimento fica a imagem */
+var loops=todos('#mc video[loop]');
+if(!reduce&&!economia){var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)toca(e.target);else e.target.pause()})},{threshold:.2});loops.forEach(function(v){vo.observe(v)})}
+
+/* pedido: as palavras acendem como se estivessem sendo escritas */
+(function(){var bx=$('mcPed');if(!bx)return;var sp=[];
+  todos('p',bx).forEach(function(p){var w=p.textContent.split(' ');p.textContent='';w.forEach(function(t,i){var s=document.createElement('span');s.textContent=t+(i<w.length-1?' ':'');p.appendChild(s);sp.push(s)})});
+  if(reduce)return;
+  var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var i=0,t=setInterval(function(){if(i>=sp.length){clearInterval(t);return}sp[i++].classList.add('ok')},55)},{threshold:.4});io.observe(bx)})();
+
+/* vitrine: abas e setas */
+(function(){var tr=$('mcTrilho'),abas=todos('#mcAbas button'),its=todos('.cartao',tr),trava=0,rq=0;
+  function marca(n){abas.forEach(function(b){var on=b.dataset.n===n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+  function esq(it){return it.offsetLeft-its[0].offsetLeft}
+  abas.forEach(function(b){b.addEventListener('click',function(){var it=its.filter(function(x){return x.dataset.nicho===b.dataset.n})[0];marca(b.dataset.n);trava=Date.now();
+    tr.scrollTo({left:esq(it),behavior:reduce?'auto':'smooth'});var l=b.parentNode;l.scrollTo({left:b.offsetLeft-l.offsetLeft-20,behavior:'smooth'})})});
+  todos('.setas button').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:b.dataset.d*(its[1].offsetLeft-its[0].offsetLeft),behavior:reduce?'auto':'smooth'})})});
+  tr.addEventListener('scroll',function(){if(rq||Date.now()-trava<900)return;rq=requestAnimationFrame(function(){rq=0;var m=its[0],d=1e9;its.forEach(function(it){var x=Math.abs(esq(it)-tr.scrollLeft);if(x<d){d=x;m=it}});marca(m.dataset.nicho)})},{passive:true});
+  marca('loja')})();
+
+/* vídeo inteiro em tela cheia, com som */
+(function(){var bx=$('mcPf'),v=bx.querySelector('video'),x=bx.querySelector('.x'),volta=null;
+  function fecha(){if(!bx.classList.contains('on'))return;bx.classList.remove('on');v.pause();v.removeAttribute('src');v.load();document.body.style.overflow='';if(volta)volta.focus({preventScroll:true})}
+  todos('#mc [data-full]').forEach(function(b){b.addEventListener('click',function(){volta=b;var l=b.querySelector('video');v.poster=l.poster;v.src=b.dataset.full;v.muted=false;bx.classList.add('on');document.body.style.overflow='hidden';var vs=$('mcVslVid');vs.pause();toca(v);x.focus()})});
+  x.addEventListener('click',fecha);bx.querySelector('a').addEventListener('click',function(){volta=null;fecha()});
+  bx.addEventListener('click',function(e){if(e.target===bx)fecha()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')fecha();
+    if(e.key==='Tab'&&bx.classList.contains('on')){var f=[x,v,bx.querySelector('a')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?2:1))%3].focus()}})})();
+
+/* vídeo da Magda: passa mudo; o toque liga o som e volta para o começo */
+(function(){var box=$('mcVslBox'),v=$('mcVslVid'),som=$('mcVslSom'),bar=$('mcVslBar'),ativo=false,marcas={};
+  function ev(n){if(marcas[n])return;marcas[n]=1;if(window.mcEvento)mcEvento('secao',{s:n})}
+  v.addEventListener('timeupdate',function(){var p=v.duration?v.currentTime/v.duration:0;bar.style.width=(p*100).toFixed(1)+'%';if(ativo)[25,50,75].forEach(function(k){if(p*100>=k)ev('vsl'+k)})});
+  v.addEventListener('ended',function(){if(ativo){ev('vsl100');ativo=false;v.muted=true;som.hidden=false}else{v.currentTime=0;toca(v)}});
+  som.addEventListener('click',function(e){e.stopPropagation();ativo=true;v.muted=false;v.currentTime=0;toca(v);som.hidden=true;ev('vslplay')});
+  box.addEventListener('click',function(){if(!ativo)return;if(v.paused)toca(v);else v.pause()});
+  new IntersectionObserver(function(es){var e=es[0];if(!e.isIntersecting)v.pause();else if(!ativo&&!reduce&&!economia)toca(v)},{threshold:.35}).observe(box)})();
+
+/* comparador */
+(function(){var c=$('mcCmp'),r=c.querySelector('input');r.addEventListener('input',function(){c.style.setProperty('--x',r.value+'%')});
+  if(matchMedia('(pointer:fine)').matches)c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=Math.min(100,Math.max(0,(e.clientX-b.left)/b.width*100));r.value=x;c.style.setProperty('--x',x+'%')})})();
+
+/* conta: quanto vale fazer motion */
+(function(){var c=$('mcCalc'),modo='cli',qtd=1,atual=600,raf=0,fim=0;
+  function brl(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+  function anima(alvo){cancelAnimationFrame(raf);clearTimeout(fim);if(reduce||alvo===atual){atual=alvo;$('cVal').textContent=brl(alvo);return}var de=atual,t0=null;
+    fim=setTimeout(function(){cancelAnimationFrame(raf);atual=alvo;$('cVal').textContent=brl(alvo)},520);
+    raf=requestAnimationFrame(function p(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/450),e=1-Math.pow(1-k,3);atual=de+(alvo-de)*e;$('cVal').textContent=brl(atual);if(k<1)raf=requestAnimationFrame(p)})}
+  function conta(){
+    todos('[data-v]',c).forEach(function(b){var v=+$(b.dataset.v).value;b.textContent=/Preco|Editor/.test(b.dataset.v)?brl(v):v});
+    var n,p,t;
+    if(modo==='cli'){n=+$('cVid').value;p=+$('cPreco').value;t=qtd*n*p;$('cRot').textContent='Faturamento por mês';$('cSub').textContent=qtd+(qtd>1?' clientes':' cliente')+' × '+n+(n>1?' vídeos':' vídeo')+' × '+brl(p)}
+    else{n=+$('nVid').value;p=+$('nEditor').value;t=n*p;$('cRot').textContent='Você deixa de gastar por mês';$('cSub').textContent=n+(n>1?' vídeos':' vídeo')+' × '+brl(p)+' de um editor'}
+    $('cPill').textContent=p>=PRECO.curso?'Um vídeo já paga o curso.':'O curso se paga em '+Math.ceil(PRECO.curso/p)+' vídeos.';
+    anima(t)}
+  todos('.calc-modos button',c).forEach(function(b){b.addEventListener('click',function(){modo=b.dataset.m;todos('.calc-modos button',c).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});todos('.calc-in',c).forEach(function(d){d.hidden=d.dataset.p!==modo});conta()})});
+  todos('.qtd button',c).forEach(function(b){b.addEventListener('click',function(){qtd=+b.dataset.q;todos('.qtd button',c).forEach(function(x){x.classList.toggle('on',x===b)});conta()})});
+  todos('input',c).forEach(function(i){i.addEventListener('input',conta)});
+  conta()})();
+
+/* barra de compra do celular: aparece depois da abertura e some quando o preço já está na tela */
+(function(){var b=$('mcSticky'),fora={hero:false,entrar:false,fim:false};
+  function ve(){b.classList.toggle('show',fora.hero&&!fora.entrar&&!fora.fim)}
+  function olha(el,k,inv){new IntersectionObserver(function(es){fora[k]=inv?!es[0].isIntersecting:es[0].isIntersecting;ve()}).observe(el)}
+  olha(document.querySelector('.hero .acao'),'hero',true);olha(document.querySelector('.oferta'),'entrar');olha(document.querySelector('.final .btn'),'fim')})();
 })();
 </script>
 </body>

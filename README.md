@@ -1,6 +1,16 @@
 # Motion Code
 
-Site do workshop ao vivo **Motion Code** (Ueda Agency), 29/10/2026.
+Página do **Motion Code** (Ueda Agency). Desde 23/12/2026 ela vende o curso de R$ 37 (curso Vídeo Motion com IA, guia e skill de bônus) pela Kiwify. A Comunidade aparece como segunda opção.
+
+- Link de compra: `KIWIFY_CURSO`, no script do fim do `index.html`. Vazio = os botões só descem até o preço, então não publicar vazio.
+- Preço: procurar `R$ 37` no `index.html` e `PRECO` no script. O valor da Comunidade (R$ 350) aparece em `.mais`.
+- Vídeos: `assets/v/nome-loop.mp4` é o trecho curto e mudo; `assets/v/nome.mp4` é o inteiro, com som.
+- `/pagamento` redireciona para `/#entrar` (em `vercel.json`).
+- Para uma turma ao vivo nova, a página antiga com lotes e PIX está no commit `397c6c6`.
+
+## Workshop ao vivo (29/10 e 26/11/2026)
+
+A venda por lote e PIX foi encerrada. As funções abaixo continuam no ar para quem já comprou.
 
 - `index.html`: página completa (HTML, CSS e JS sem build)
 - `obrigado.html`: página depois do PIX, com o grupo do WhatsApp e o acesso aos bônus comprados
